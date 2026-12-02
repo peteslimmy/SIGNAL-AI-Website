@@ -19,7 +19,7 @@ const smtp = new SMTPServer({
   await new Promise(r => smtp.listen(2525, '127.0.0.1', r));
   const data = fs.mkdtempSync('/tmp/cmsdata-');
   const up = fs.mkdtempSync('/tmp/cmsup-');
-  const app = spawn('node', ['server.js'], { cwd: APP, env: { ...process.env, PORT: '3111', DATA_DIR: data, UPLOAD_DIR: up, APP_SECRET: 'x'.repeat(40), ADMIN_EMAIL: 'pete@signalai.com.ng', ADMIN_PASSWORD: 'correct horse battery', NODE_ENV: 'development' } });
+  const app = spawn('node', [require('path').join(__dirname, 'phpserve.js')], { cwd: APP, env: { ...process.env, PORT: '3111', DATA_DIR: data, UPLOAD_DIR: up, APP_SECRET: 'x'.repeat(40), ADMIN_EMAIL: 'pete@signalai.com.ng', ADMIN_PASSWORD: 'correct horse battery', NODE_ENV: 'development' } });
   let log = ''; app.stdout.on('data', d => (log += d)); app.stderr.on('data', d => (log += d));
   for (let i = 0; i < 50; i++) { try { await fetch(BASE + '/healthz'); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   let cookie = '', csrf = '';

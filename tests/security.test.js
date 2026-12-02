@@ -12,7 +12,7 @@ const smtp = new SMTPServer({ authOptional: true, disabledCommands: ['STARTTLS']
 
 function boot(port, env = {}) {
   const data = fs.mkdtempSync('/tmp/secd-'), up = fs.mkdtempSync('/tmp/secu-');
-  const p = spawn('node', ['server.js'], { cwd: APP, env: { ...process.env, PORT: String(port), DATA_DIR: data, UPLOAD_DIR: up, APP_SECRET: 's'.repeat(40), ADMIN_EMAIL: 'pete@signalai.com.ng', ADMIN_PASSWORD: 'correct horse battery', NODE_ENV: 'development', ...env } });
+  const p = spawn('node', [require('path').join(__dirname, 'phpserve.js')], { cwd: APP, env: { ...process.env, PORT: String(port), DATA_DIR: data, UPLOAD_DIR: up, APP_SECRET: 's'.repeat(40), ADMIN_EMAIL: 'pete@signalai.com.ng', ADMIN_PASSWORD: 'correct horse battery', NODE_ENV: 'development', ...env } });
   p.log = ''; p.stdout.on('data', d => (p.log += d)); p.stderr.on('data', d => (p.log += d));
   p.base = `http://127.0.0.1:${port}`; p.data = data;
   return p;
@@ -93,7 +93,7 @@ const totp = (secret, offset = 0) => { const m = Buffer.alloc(8); m.writeBigUInt
     const u = r.j.url; r = await c.req('GET', u);
     ok(u.endsWith('.png') && r.h.get('content-type') === 'image/png' && r.h.get('x-content-type-options') === 'nosniff' && /sandbox/.test(r.h.get('content-security-policy')), 'PNG/HTML polyglot stored as .png, served as image/png with nosniff + sandbox');
     fd = new FormData(); fd.append('file', new Blob([Buffer.alloc(3 * 1024 * 1024)]), 'big.png'); r = await c.req('POST', '/api/admin/upload/logo', fd); ok(r.s === 400 && /2 MB/.test(r.j.error), 'oversize upload rejected');
-    r = await c.req('POST', '/api/admin/upload/..%2f..%2fserver', new FormData()); ok(r.s === 404, 'upload kind cannot be a path');
+    r = await c.req('POST', '/api/admin/upload/..%2f..%2fserver', new FormData()); ok([403, 404].includes(r.s), 'upload kind cannot be a path (blocked)');
 
     console.log('Contact form abuse');
     await c.req('PUT', '/api/admin/settings', { smtp: { host: '127.0.0.1', port: 2526, security: 'none', user: '', password: '', fromName: 'Signal AI', fromEmail: 'noreply@signalai.com.ng' }, notify: { to: 'pete@signalai.com.ng', autoReply: true, autoReplySubject: 'Thanks {name}', autoReplyBody: 'Dear {name} of {organisation}, thanks.', replySignature: '' }, privacy: { retentionDays: 365 } });
@@ -169,8 +169,10 @@ const totp = (secret, offset = 0) => { const m = Buffer.alloc(8); m.writeBigUInt
   T.kill();
 
   console.log('Production configuration');
-  const noSecret = spawnSync('node', ['server.js'], { cwd: APP, env: { ...process.env, PORT: '3124', NODE_ENV: 'production', APP_SECRET: '', DATA_DIR: fs.mkdtempSync('/tmp/secp-') }, timeout: 5000 });
-  ok(noSecret.status !== 0 && /APP_SECRET/.test(String(noSecret.stderr)), 'refuses to start in production without APP_SECRET');
+  const NS = boot(3124, { NODE_ENV: 'production', APP_SECRET: '' }); await ready(NS).catch(() => {});
+  const nsr = await fetch(NS.base + '/'); const nst = await nsr.text();
+  ok(nsr.status === 500 && !/APP_SECRET|bootstrap|\.php/.test(nst), 'refuses to serve in production without APP_SECRET (500, no details leaked)');
+  NS.kill();
   const PR = boot(3125, { NODE_ENV: 'production' }); await ready(PR);
   const pc = client(PR.base);
   const r = await pc.login();

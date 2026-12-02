@@ -1,0 +1,80 @@
+# Tests every change, then uploads site/ to www.signalai.com.ng over FTPS when main changes.
+# Needs repository secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings → Secrets and variables → Actions).
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-signalai
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.2'
+          extensions: mbstring, openssl
+          tools: none
+          coverage: none
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: No secrets or live data in the repository
+        run: |
+          test ! -e site/app/config.php || { echo "site/app/config.php must not be committed"; exit 1; }
+          if ls site/app/data/*.json >/dev/null 2>&1; then echo "site/app/data must not contain live data"; exit 1; fi
+
+      - name: PHP syntax check
+        run: find site -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Install test tools
+        run: npm ci --no-audit --no-fund
+
+      - name: Functional and security tests
+        run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Uploads only what changed since the last deploy. Files that exist only on the server
+      # (app/config.php, app/data/*, uploaded logo and favicon) are never touched.
+      - uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./site/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            app/config.php
+            app/data/*.json
+            app/data/*.lock
+            app/data/.secret

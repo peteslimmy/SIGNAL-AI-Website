@@ -1,0 +1,9 @@
+# Uploaded logo/favicon only. Kept to directives this host allows in .htaccess.
+# PHP and scripts here are already refused by the root .htaccess rewrite rules; this is a second layer.
+<FilesMatch "(?i)\.(php[0-9]?|phtml|phar|pht|cgi|pl|py|sh|html?|js|svgz)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>

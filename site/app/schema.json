@@ -1,0 +1,467 @@
+[
+ {
+  "tab": "branding",
+  "group": "Company name",
+  "fields": [
+   {
+    "k": "brand.name",
+    "label": "Short name",
+    "max": 40
+   },
+   {
+    "k": "brand.suffix",
+    "label": "Label after the name",
+    "max": 30,
+    "hint": "Shown small next to the name, for example \"Nigeria\". Leave empty to hide."
+   },
+   {
+    "k": "brand.legalName",
+    "label": "Legal name",
+    "max": 80
+   }
+  ]
+ },
+ {
+  "tab": "contact",
+  "group": "Contact details",
+  "fields": [
+   {
+    "k": "contact.address",
+    "label": "Office address",
+    "type": "textarea",
+    "max": 200
+   },
+   {
+    "k": "contact.phone",
+    "label": "Phone number",
+    "type": "tel",
+    "max": 40,
+    "hint": "For example +234 803 000 0000"
+   },
+   {
+    "k": "contact.whatsapp",
+    "label": "WhatsApp number",
+    "type": "tel",
+    "max": 40,
+    "hint": "International format. Leave empty to hide."
+   },
+   {
+    "k": "contact.email",
+    "label": "Public email address",
+    "type": "email",
+    "max": 120
+   },
+   {
+    "k": "contact.hours",
+    "label": "Office hours",
+    "max": 80,
+    "hint": "For example Monday to Friday, 9am to 5pm WAT"
+   },
+   {
+    "k": "contact.website",
+    "label": "Website (as shown)",
+    "max": 80
+   },
+   {
+    "k": "contact.mapUrl",
+    "label": "Google Maps link",
+    "type": "url",
+    "max": 500
+   }
+  ]
+ },
+ {
+  "tab": "contact",
+  "group": "Social media links",
+  "fields": [
+   {
+    "k": "social.linkedin",
+    "label": "LinkedIn",
+    "type": "url",
+    "max": 300
+   },
+   {
+    "k": "social.x",
+    "label": "X (Twitter)",
+    "type": "url",
+    "max": 300
+   },
+   {
+    "k": "social.facebook",
+    "label": "Facebook",
+    "type": "url",
+    "max": 300
+   },
+   {
+    "k": "social.instagram",
+    "label": "Instagram",
+    "type": "url",
+    "max": 300
+   },
+   {
+    "k": "social.youtube",
+    "label": "YouTube",
+    "type": "url",
+    "max": 300
+   }
+  ]
+ },
+ {
+  "tab": "seo",
+  "group": "Search engines",
+  "fields": [
+   {
+    "k": "seo.title",
+    "label": "Page title",
+    "max": 70,
+    "hint": "Shown in Google results and the browser tab. Aim for 50 to 60 characters."
+   },
+   {
+    "k": "seo.description",
+    "label": "Meta description",
+    "type": "textarea",
+    "max": 170,
+    "hint": "Shown under the title in Google. Aim for 140 to 160 characters."
+   },
+   {
+    "k": "seo.keywords",
+    "label": "Keywords",
+    "type": "textarea",
+    "max": 400
+   },
+   {
+    "k": "seo.url",
+    "label": "Canonical address",
+    "type": "url",
+    "max": 200
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Hero (top of the page)",
+  "fields": [
+   {
+    "k": "hero.headline",
+    "label": "Headline / tagline",
+    "max": 90
+   },
+   {
+    "k": "hero.sub",
+    "label": "Sub-headline",
+    "type": "textarea",
+    "max": 200
+   },
+   {
+    "k": "hero.intro",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 500
+   },
+   {
+    "k": "hero.ctaPrimary",
+    "label": "Main button label",
+    "max": 40
+   },
+   {
+    "k": "hero.ctaSecondary",
+    "label": "Second button label",
+    "max": 40
+   },
+   {
+    "k": "hero.partner",
+    "label": "Partnership line",
+    "type": "textarea",
+    "max": 200
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Track record strip",
+  "fields": [
+   {
+    "k": "proof",
+    "label": "Items",
+    "type": "list",
+    "min": 1,
+    "max": 4,
+    "item": [
+     {
+      "k": "title",
+      "label": "Title",
+      "max": 60
+     },
+     {
+      "k": "text",
+      "label": "Text",
+      "type": "textarea",
+      "max": 200
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Solutions",
+  "fields": [
+   {
+    "k": "solutions.heading",
+    "label": "Heading",
+    "max": 80
+   },
+   {
+    "k": "solutions.lead",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 300
+   },
+   {
+    "k": "solutions.items",
+    "label": "Solution cards",
+    "type": "list",
+    "fixed": 5,
+    "item": [
+     {
+      "k": "title",
+      "label": "Title",
+      "max": 80
+     },
+     {
+      "k": "text",
+      "label": "Description",
+      "type": "textarea",
+      "max": 300
+     },
+     {
+      "k": "bullets",
+      "label": "Bullet points (one per line, optional)",
+      "type": "textarea",
+      "max": 600
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Approach",
+  "fields": [
+   {
+    "k": "approach.heading",
+    "label": "Heading",
+    "max": 80
+   },
+   {
+    "k": "approach.lead",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 400
+   },
+   {
+    "k": "approach.steps",
+    "label": "Steps",
+    "type": "list",
+    "fixed": 4,
+    "item": [
+     {
+      "k": "title",
+      "label": "Step name",
+      "max": 40
+     },
+     {
+      "k": "text",
+      "label": "Description",
+      "type": "textarea",
+      "max": 300
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Sectors",
+  "fields": [
+   {
+    "k": "sectors.heading",
+    "label": "Heading",
+    "max": 80
+   },
+   {
+    "k": "sectors.lead",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 300
+   },
+   {
+    "k": "sectors.items",
+    "label": "Sector cards",
+    "type": "list",
+    "fixed": 6,
+    "item": [
+     {
+      "k": "title",
+      "label": "Sector",
+      "max": 60
+     },
+     {
+      "k": "text",
+      "label": "Description",
+      "type": "textarea",
+      "max": 250
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Revenue assurance",
+  "fields": [
+   {
+    "k": "revenue.heading",
+    "label": "Heading",
+    "max": 90
+   },
+   {
+    "k": "revenue.lead",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 300
+   },
+   {
+    "k": "revenue.note",
+    "label": "Small note under the chain",
+    "max": 200
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "About",
+  "fields": [
+   {
+    "k": "about.heading",
+    "label": "Heading",
+    "max": 80
+   },
+   {
+    "k": "about.lead",
+    "label": "About text",
+    "type": "textarea",
+    "max": 600
+   },
+   {
+    "k": "about.audienceHeading",
+    "label": "\"Who we serve\" heading",
+    "max": 60
+   },
+   {
+    "k": "about.audiences",
+    "label": "Audiences (comma separated)",
+    "type": "textarea",
+    "max": 400
+   },
+   {
+    "k": "about.audienceNote",
+    "label": "Note under audiences",
+    "type": "textarea",
+    "max": 300
+   },
+   {
+    "k": "about.disciplines",
+    "label": "Disciplines",
+    "type": "list",
+    "fixed": 3,
+    "item": [
+     {
+      "k": "title",
+      "label": "Title",
+      "max": 60
+     },
+     {
+      "k": "text",
+      "label": "Text",
+      "type": "textarea",
+      "max": 250
+     }
+    ]
+   },
+   {
+    "k": "about.compliance",
+    "label": "Compliance statement",
+    "type": "textarea",
+    "max": 400,
+    "hint": "Only list frameworks you actually follow."
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "FAQ",
+  "fields": [
+   {
+    "k": "faq.heading",
+    "label": "Heading",
+    "max": 80
+   },
+   {
+    "k": "faq.lead",
+    "label": "Introduction",
+    "type": "textarea",
+    "max": 200
+   },
+   {
+    "k": "faq.items",
+    "label": "Questions",
+    "type": "list",
+    "min": 0,
+    "max": 20,
+    "item": [
+     {
+      "k": "q",
+      "label": "Question",
+      "max": 160
+     },
+     {
+      "k": "a",
+      "label": "Answer",
+      "type": "textarea",
+      "max": 1000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tab": "content",
+  "group": "Contact section and footer",
+  "fields": [
+   {
+    "k": "contact.heading",
+    "label": "Contact heading",
+    "max": 80
+   },
+   {
+    "k": "contact.lead",
+    "label": "Contact introduction",
+    "type": "textarea",
+    "max": 500
+   },
+   {
+    "k": "contact.formSuccess",
+    "label": "Message shown after a visitor sends the form",
+    "type": "textarea",
+    "max": 300
+   },
+   {
+    "k": "footer.blurb",
+    "label": "Footer text",
+    "type": "textarea",
+    "max": 250
+   }
+  ]
+ }
+]

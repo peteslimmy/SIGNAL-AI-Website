@@ -6,7 +6,7 @@ Email the Signal AI team at the security contact listed on www.signalai.com.ng w
 
 ## Audit, 2 December 2026
 
-Scope: the whole application in this repository (`server.js`, `lib/`, `views/`, `public/`), reviewed against the code and attacked while running. Infrastructure (server OS, Nginx/TLS, DNS, email provider, backups) was out of scope; see *Go-live checklist*.
+Scope: the whole application, reviewed against the code and attacked while running. It was first built on Node.js and then rebuilt in PHP 8.2 for WhoGoHost's DirectAdmin hosting; the same 46 functional and 43 attack checks pass against the PHP version (`site/`), and its `.htaccess` rules were verified on a real Apache server with shared-hosting restrictions. Infrastructure (server OS, Nginx/TLS, DNS, email provider, backups) was out of scope; see *Go-live checklist*.
 
 ### Attack surface
 
@@ -18,7 +18,7 @@ Scope: the whole application in this repository (`server.js`, `lib/`, `views/`, 
 | `/api/admin/*` (18 routes: content, uploads, messages, settings, account, 2FA) | Signed-in admin | One router guarded by `requireAdmin`: signed session + CSRF token on every change |
 | `/admin` | Anyone (static UI only) | No data without the API; `noindex`, `no-store` |
 
-Data lives in JSON files under `DATA_DIR` (mode 600) and uploads under `UPLOAD_DIR`. Secrets come from `.env` (`APP_SECRET`, first-run admin credentials). The only outbound connection is to the admin-configured SMTP server.
+Data lives in JSON files in `site/app/data/` (mode 600) and uploads in `site/uploads/`. Secrets live only on the server in `site/app/config.php` (`APP_SECRET`). On this host `app/` sits inside the web root, so it is locked three ways: the root `.htaccess` refuses `app/`, `data/`, dotfiles, `.json`, `.zip` and every `.php` except `index.php`; `app/.htaccess` and `app/data/.htaccess` deny all; and PHP never echoes file contents. The only outbound connection is to the admin-configured SMTP server (PHPMailer).
 
 ### Findings (all fixed)
 
@@ -35,6 +35,8 @@ Data lives in JSON files under `DATA_DIR` (mode 600) and uploads under `UPLOAD_D
 | 9 | Low | An invalid canonical address typed in the admin could crash page rendering. | URL parsing made safe everywhere it is used. |
 | 10 | Info | Missing `Permissions-Policy`; no multipart part limits; browsers could cache old JavaScript after an update. | Header added; multipart limits set; scripts carry a version number. |
 | 11 | QA | On 360 px phones the revenue-chain labels ran off the screen. | Fixed; no sideways scrolling at 360, 768, 1440 or 1920 px. |
+| 12 | Medium (deployment) | The first deployment zip sat in the web root for a few minutes before it was extracted, so it could have been downloaded with the secret key and admin password hash. | `APP_SECRET` rotated; admin must change the first-run password; `.zip` files are now refused by `.htaccess`; deploys now go through CI so no archive is ever placed on the server. |
+| 13 | Bug (deployment) | With `app/` inside the web root the default upload folder resolved one level too deep, and the host refused `Options -ExecCGI` in `uploads/.htaccess` (HTTP 500), so uploaded logos never showed. | Upload path detects the layout (regression test `tests/paths.test.php`); `uploads/.htaccess` uses only directives the host allows. |
 
 ### Checked and clean
 
@@ -42,38 +44,37 @@ Data lives in JSON files under `DATA_DIR` (mode 600) and uploads under `UPLOAD_D
 - **CSRF:** every change needs the session's CSRF token (wrong or missing → 403); cookies are `SameSite=Strict`; no CORS headers are sent.
 - **Mass assignment / prototype pollution:** content is rebuilt from the schema, so unknown keys, `__proto__` and attempts to set the logo through the content API are dropped.
 - **XSS and template injection:** all text is escaped on render; HTML and `{{…}}` placeholders typed into content appear literally; the admin builds every element with `textContent`; no `innerHTML`, `eval` or inline scripts anywhere.
-- **Injection:** no database, no shell, no dynamic `require`; files are written only with server-generated names; 15 traversal and exposure paths (`../`, encoded variants, `.env`, `.git`, `data/`, `node_modules`) all return 404.
+- **Injection:** no database, no shell, no dynamic `require`; files are written only with server-generated names; 15 traversal and exposure paths (`../`, encoded variants, `.env`, `.git`, `app/`, `data/`) are all refused (403/404); verified again on the live site.
 - **Email header injection:** CR/LF in names cannot add recipients or headers; the "need" field is allowlisted.
 - **Uploads:** type detected from file bytes; HTML renamed to `.png` is refused; a PNG/HTML polyglot is stored as `.png` and served `image/png` with `nosniff` and a sandbox; files over 2 MB are refused.
-- **Secrets:** nothing sensitive is tracked in git (`.env`, `data/` and `uploads/` are ignored); the app refuses to start in production without `APP_SECRET`; the SMTP password and TOTP secret are AES-256-GCM encrypted and never returned to the browser.
+- **Secrets:** nothing sensitive is tracked in git (`.env`, `data/` and `uploads/` are ignored); the site refuses to serve in production without `APP_SECRET` (HTTP 500 with no details); the SMTP password and TOTP secret are AES-256-GCM encrypted and never returned to the browser.
 - **Sessions:** production cookie is `__Host-` prefixed, `Secure`, `HttpOnly`, `SameSite=Strict`, 8-hour lifetime; changing the password or sign-in email revokes all sessions.
 - **Errors:** malformed JSON → 400 and oversized bodies → 413, with no stack traces; `X-Powered-By` removed.
 - **Headers:** strict CSP (`frame-ancestors 'none'`, `upgrade-insecure-requests` in production), HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`.
-- **Dependencies:** all pinned to exact current versions with a lockfile; `npm audit` reports 0 vulnerabilities (production and dev).
+- **Dependencies:** the site has one: PHPMailer 7.3.0 (latest), vendored. GitHub Actions are pinned to exact commit SHAs. Test tools are pinned; `npm audit` reports 0 vulnerabilities.
 
 ### Remaining risks to know about
 
 - **Lockout can be triggered on purpose.** Someone who knows the admin email can lock sign-in for 15 minutes at a time. This is the trade-off for stopping distributed guessing; two-step verification and the per-IP limit keep the account safe meanwhile.
-- **Rate limits are kept in memory.** They reset when the app restarts and aren't shared between copies, so run a single instance.
+- **Rate limits are kept in a file** (`app/data/ratelimit.json`) with file locking; visitor IPs are stored only as keyed hashes.
 - **No DDoS protection in the app.** Put the site behind Cloudflare (free plan) or your host's firewall for volumetric attacks and bot filtering.
 - **Admin can point SMTP at any host.** The admin is trusted; a stolen admin session could use this to probe your internal network on mail ports. Two-step verification is the mitigation.
 - **Google Fonts** are loaded from Google, which sees visitors' IP addresses. Self-host the fonts if your privacy notice needs to avoid that.
 
 ## Go-live checklist
 
-- [ ] `.env`: long random `APP_SECRET`, `NODE_ENV=production`, `TRUST_PROXY=1` (behind Nginx/cPanel/Render/Cloudflare).
-- [ ] HTTPS everywhere (Let's Encrypt), HTTP redirected to HTTPS.
+- [ ] `site/app/config.php` on the server: long random `APP_SECRET`, `APP_ENV` = `production`, `TRUST_PROXY` = `false` (set `true` only behind Cloudflare).
+- [ ] HTTPS everywhere (DirectAdmin Let's Encrypt); `.htaccess` redirects HTTP and `signalai.com.ng` to `https://www.signalai.com.ng`.
+- [ ] Deploy only through GitHub Actions; FTP account limited to `/domains/signalai.com.ng/public_html`; FTP password stored only in GitHub secrets.
 - [ ] Sign in, change the first-run password, **turn on two-step verification**.
 - [ ] Email settings: SMTP with an app password; send a test email; SPF, DKIM and DMARC set on the domain.
-- [ ] Firewall: only ports 80/443 (and SSH from your IP) open; Node's port 3000 not exposed to the internet.
-- [ ] Nightly backups of `data/`, `uploads/` and `.env`, stored off the server.
-- [ ] Keep up to date: `npm audit` monthly, `npm update` and `npm test` before each deploy.
+- [ ] Backups of `public_html/app/data/`, `public_html/uploads/` and `public_html/app/config.php` (DirectAdmin → Create/Restore Backups), stored off the server.
+- [ ] Keep up to date: PHPMailer in `site/app/vendor/PHPMailer`, and the PHP version in DirectAdmin; CI runs every check before each deploy.
 
 ## Re-running the checks
 
 ```bash
-npm install            # includes the test tools
-npm test               # 46 functional checks + 43 attack checks
+npm install            # test tools only (needs PHP 8.2+ and Node 20+)
+npm test               # upload-path check + 46 functional checks + 43 attack checks, against PHP's built-in server
 npm run test:qa        # browser QA: layout at 4 screen sizes, links, labels, JS errors (needs Chrome; set CHROME_PATH)
-npm run audit          # known-vulnerability scan of production dependencies
 ```

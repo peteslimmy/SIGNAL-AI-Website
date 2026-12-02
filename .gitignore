@@ -1,7 +1,15 @@
 node_modules/
+# secrets and live data stay on the server only
+site/app/config.php
+site/app/data/*.json
+site/app/data/*.lock
+site/app/data/.secret
+site/app/data/*.tmp
+# uploaded logo/favicon live only on the server
+site/uploads/*
+!site/uploads/.htaccess
+!site/uploads/index.html
 .env
-data/
-uploads/
 *.log
 .DS_Store
 Thumbs.db

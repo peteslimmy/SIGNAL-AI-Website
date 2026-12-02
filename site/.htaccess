@@ -1,0 +1,66 @@
+# Signal AI website: front controller + security headers
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+ServerSignature Off
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS only
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # One canonical host: www.signalai.com.ng
+  RewriteCond %{HTTP_HOST} ^signalai\.com\.ng$ [NC]
+  RewriteRule ^ https://www.signalai.com.ng%{REQUEST_URI} [R=301,L]
+
+  # Never serve the application, data, hidden files, backups or stray PHP files
+  RewriteRule ^(app|data)(/|$) - [F,L]
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule \.(bak|old|orig|save|swp|sql|log|ini|lock|json|md|dist|sh|zip|tar|gz)$ - [F,L,NC]
+  RewriteCond %{REQUEST_URI} !^/index\.php$
+  RewriteRule \.(php[0-9]?|phtml|phar|pht)$ - [F,L,NC]
+
+  # Real files (assets, uploads, admin panel) are served directly; everything else goes to index.php
+  RewriteRule ^admin$ /admin/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(assets|uploads|admin)(/|$) - [L]
+  RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always unset X-Powered-By
+  Header onsuccess unset X-Powered-By
+  # PHP sets these too; drop its copies so each header is sent once
+  Header onsuccess unset X-Content-Type-Options
+  Header onsuccess unset X-Frame-Options
+  Header onsuccess unset Referrer-Policy
+  Header onsuccess unset Strict-Transport-Security
+  Header onsuccess unset Permissions-Policy
+  Header onsuccess unset Cross-Origin-Opener-Policy
+  Header onsuccess unset Content-Security-Policy
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/plain application/xml
+</IfModule>

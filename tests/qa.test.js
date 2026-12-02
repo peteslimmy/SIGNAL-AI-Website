@@ -2,7 +2,7 @@ const { chromium } = require('playwright-core'); const { spawn } = require('chil
 let pass=0,fail=0; const ok=(c,n)=>{c?pass++:fail++;console.log(c?'  ✓':'  ✗',n);};
 (async()=>{
   const data=fs.mkdtempSync('/tmp/qad-'),up=fs.mkdtempSync('/tmp/qau-');
-  const app=spawn('node',['server.js'],{cwd:require('path').resolve(__dirname,'..'),env:{...process.env,PORT:'3130',DATA_DIR:data,UPLOAD_DIR:up,APP_SECRET:'q'.repeat(40),ADMIN_EMAIL:'pete@signalai.com.ng',ADMIN_PASSWORD:'correct horse battery'}});
+  const app=spawn('node',[require('path').join(__dirname, 'phpserve.js')],{cwd:require('path').resolve(__dirname,'..'),env:{...process.env,PORT:'3130',DATA_DIR:data,UPLOAD_DIR:up,APP_SECRET:'q'.repeat(40),ADMIN_EMAIL:'pete@signalai.com.ng',ADMIN_PASSWORD:'correct horse battery'}});
   await new Promise(r=>setTimeout(r,1200));
   const b=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const errs=[];

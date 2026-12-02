@@ -1,0 +1,199 @@
+{
+ "brand": {
+  "name": "Signal AI",
+  "suffix": "Nigeria",
+  "legalName": "SIGNAL AI LLP",
+  "logo": "",
+  "favicon": ""
+ },
+ "seo": {
+  "title": "Signal AI | AI & Fintech Software Company in Abuja, Nigeria",
+  "description": "Signal AI builds secure AI applications, agentic AI, payment systems and revenue assurance platforms for enterprises and state governments in Nigeria and Africa. Book a gap analysis.",
+  "keywords": "AI company Nigeria, fintech software development Nigeria, payment app developers Abuja, revenue assurance software Nigeria, agentic AI Africa, IGR solutions state government, digital transformation Nigeria",
+  "url": "https://www.signalai.com.ng/"
+ },
+ "hero": {
+  "headline": "We find the gaps. AI closes them.",
+  "sub": "Enterprise AI, fintech and revenue assurance software for businesses and governments in Nigeria, Africa and beyond.",
+  "intro": "Signal AI designs, builds and deploys secure AI applications, agentic AI workflows and payment systems for private enterprises, public institutions and state governments. Every engagement starts with a gap analysis, so what we build fits how you actually work.",
+  "ctaPrimary": "Book a gap analysis",
+  "ctaSecondary": "Explore our solutions",
+  "partner": "Let us partner with you to build an AI-driven solution that strengthens your business."
+ },
+ "proof": [
+  {
+   "title": "Nigeria and the UK",
+   "text": "Tailored solutions delivered for organisations in both markets."
+  },
+  {
+   "title": "State governments",
+   "text": "Revenue systems that plug leakages and grow internally generated revenue."
+  },
+  {
+   "title": "One expert team",
+   "text": "Technology, cybersecurity, finance and project leadership working together."
+  },
+  {
+   "title": "Abuja headquarters",
+   "text": "Serving Nigeria, West Africa, the wider continent and global clients."
+  }
+ ],
+ "solutions": {
+  "heading": "What we build",
+  "lead": "Secure, auditable systems for organisations where downtime, fraud or a compliance failure is not an option.",
+  "items": [
+   {
+    "title": "Fintech and payment applications",
+    "text": "Custom payment platforms and financial software built for high transaction volumes, reliability and security.",
+    "bullets": "Payment gateways, wallets and collection platforms\nTransaction workflows, settlement and reconciliation\nPartner, bank and switch integrations"
+   },
+   {
+    "title": "Agentic AI and enterprise systems",
+    "text": "Goal-driven AI agents and enterprise applications that take on real operational work, with audit trails and human oversight built in.",
+    "bullets": "Intelligent case handling and document processing\nDecision support, risk scoring and anomaly detection\nAI assistants for staff and customers"
+   },
+   {
+    "title": "Revenue assurance and public-sector platforms",
+    "text": "Systems for state governments and institutions that track every obligation, close leakages and improve collection.",
+    "bullets": ""
+   },
+   {
+    "title": "Gap analysis and digital transformation",
+    "text": "A full review of processes, systems and compliance, followed by a practical roadmap and the software to deliver it.",
+    "bullets": ""
+   },
+   {
+    "title": "Technology, risk and business consulting",
+    "text": "Advice on architecture, security readiness, financial alignment and programme delivery for leadership teams.",
+    "bullets": ""
+   }
+  ]
+ },
+ "approach": {
+  "heading": "Diagnosis before deployment",
+  "lead": "Difficult problems rarely fail for lack of tools. They fail when teams rush past the root cause. We never force generic software onto complex operations: we study your business, your regulators and your data first, then build what fits.",
+  "steps": [
+   {
+    "title": "Diagnose",
+    "text": "We audit how work actually moves: processes, systems, data flows, compliance obligations and the places where value or revenue leaks."
+   },
+   {
+    "title": "Design",
+    "text": "We architect a solution around your operations, regulations and budget, with security built in from the first diagram."
+   },
+   {
+    "title": "Deploy",
+    "text": "We build, integrate and launch in controlled stages, train your people, and keep humans in charge of critical decisions."
+   },
+   {
+    "title": "Assure",
+    "text": "We measure results against the gaps we found, monitor performance, and keep improving the system as you grow."
+   }
+  ]
+ },
+ "sectors": {
+  "heading": "Built for high-stakes sectors",
+  "lead": "We design each system for the rules, risks and people of the sector it serves.",
+  "items": [
+   {
+    "title": "Finance and payments",
+    "text": "Payment platforms, fraud and risk analytics, reconciliation and compliance automation."
+   },
+   {
+    "title": "Revenue and public administration",
+    "text": "Taxpayer enumeration, assessment, billing, collection and real-time revenue dashboards."
+   },
+   {
+    "title": "Healthcare",
+    "text": "Patient and records workflows, claims processing and operational analytics with strong data protection."
+   },
+   {
+    "title": "Government and public sector",
+    "text": "Citizen services, case management and secure data platforms for ministries and agencies."
+   },
+   {
+    "title": "Business process outsourcing",
+    "text": "AI agents that triage, route and resolve high volumes of work with consistent quality."
+   },
+   {
+    "title": "Education",
+    "text": "Admissions, fees, student records and learning support tools for schools and institutions."
+   }
+  ]
+ },
+ "revenue": {
+  "heading": "Plug the leaks. Grow internally generated revenue.",
+  "lead": "Nigerian state governments use our tailored revenue systems to see every obligation from registration to reconciliation and close the points where money escapes.",
+  "note": "A simplified view of a typical state revenue chain. Every engagement starts by mapping your own."
+ },
+ "about": {
+  "heading": "One team, three disciplines",
+  "lead": "SIGNAL AI LLP is a registered technology, AI engineering, fintech and advisory partnership headquartered in Abuja. Our strength is combining perspectives that usually work in silos, so the systems we build are secure, commercially sound and delivered on time.",
+  "audienceHeading": "Who we serve",
+  "audiences": "C-suite executives, IT and operations leaders, Government agencies, State revenue services, Fintechs and banks, SME founders",
+  "audienceNote": "No organisation is too small to start a conversation, and no operational challenge is too complex to engineer around.",
+  "disciplines": [
+   {
+    "title": "Technology and cybersecurity",
+    "text": "Security-first architecture, data protection and operational integrity, with an eye for detail in every layer."
+   },
+   {
+    "title": "Investment and finance",
+    "text": "Roadmaps grounded in commercial viability, financial control and measurable return."
+   },
+   {
+    "title": "Project and business consulting",
+    "text": "Complex stakeholder needs and regulatory realities turned into disciplined execution."
+   }
+  ],
+  "compliance": "We build to the frameworks your regulators and auditors use, including the Nigeria Data Protection Act 2023, CBN guidelines, PCI DSS and ISO/IEC 27001."
+ },
+ "faq": {
+  "heading": "Questions we often hear",
+  "lead": "If yours isn't here, ask us directly. A first conversation costs nothing.",
+  "items": [
+   {
+    "q": "What does Signal AI do?",
+    "a": "We are an AI and fintech software company in Abuja, Nigeria. We design, build and deploy AI applications, agentic AI workflows, payment systems and revenue assurance platforms, and we advise organisations on technology, risk and transformation."
+   },
+   {
+    "q": "Where do you work?",
+    "a": "We are headquartered in Abuja and serve clients across Nigeria, West Africa, the wider African continent and international markets, including the United Kingdom."
+   },
+   {
+    "q": "How does a gap analysis work?",
+    "a": "We review how work flows through your organisation, the systems and data behind it, your regulatory obligations and where value or revenue is lost. You receive clear findings and a practical roadmap before any software is built."
+   },
+   {
+    "q": "Is agentic AI safe for regulated sectors?",
+    "a": "Yes, when it is designed properly. Our agents work within defined permissions, log every action for audit, and hand critical decisions to people. Security and data protection are part of the design from day one."
+   },
+   {
+    "q": "Do you work with small businesses?",
+    "a": "Yes. Alongside large enterprises and governments, we help SME founders start with a focused, affordable improvement project and scale from there."
+   }
+  ]
+ },
+ "contact": {
+  "heading": "Let us partner with you",
+  "lead": "Whether you are leading a state revenue initiative, scaling a fintech platform, modernising operations in Nigeria, the UK or across Africa, or starting a focused improvement project, let us partner with you to build an AI-driven solution that strengthens your business.",
+  "address": "14 Dako Close, Mabushi, Abuja, FCT, Nigeria",
+  "phone": "",
+  "whatsapp": "",
+  "email": "",
+  "hours": "",
+  "website": "www.signalai.com.ng",
+  "mapUrl": "",
+  "formSuccess": "Thank you. We have received your message and will reply within one business day."
+ },
+ "footer": {
+  "blurb": "We find the gaps. AI closes them. Enterprise AI, fintech and revenue assurance from Abuja to the world."
+ },
+ "social": {
+  "linkedin": "",
+  "x": "",
+  "facebook": "",
+  "instagram": "",
+  "youtube": ""
+ }
+}
