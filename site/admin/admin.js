@@ -123,13 +123,14 @@ async function refreshUnread() {
 /* ---------- schema-driven content forms ---------- */
 function field(f, getVal, setVal) {
   const id = `f_${Math.random().toString(36).slice(2, 9)}`;
-  const tag = f.type === 'textarea' ? 'textarea' : 'input';
-  const input = el(tag, { id, type: tag === 'input' ? (f.type || 'text') : null, maxlength: f.max || null });
+  const tag = f.type === 'textarea' ? 'textarea' : f.type === 'select' ? 'select' : 'input';
+  const input = el(tag, { id, type: tag === 'input' ? (f.type || 'text') : null, maxlength: f.max || null, rows: tag === 'textarea' && (f.max || 0) > 2000 ? '22' : null });
+  if (tag === 'select') (f.options || []).forEach(([v, l]) => input.append(el('option', { value: v }, l)));
   input.value = getVal() ?? '';
   const count = f.max ? el('span', { class: 'count' }) : null;
   const upd = () => { if (count) { count.textContent = `${input.value.length} / ${f.max}`; count.classList.toggle('over', input.value.length > f.max); } };
   upd();
-  input.addEventListener('input', () => { setVal(input.value); dirty = true; upd(); });
+  input.addEventListener(tag === 'select' ? 'change' : 'input', () => { setVal(input.value); dirty = true; upd(); });
   return el('label', { for: id }, f.label, f.hint ? el('span', { class: 'hint', text: f.hint }) : null, input, count);
 }
 
@@ -180,6 +181,7 @@ function contentForm(tab, title, intro, extra) {
 const VIEWS = {
   content: () => contentForm('content', 'Page content', 'Edit the text on every section of the home page.'),
   contact: () => contentForm('contact', 'Contact details', 'Address, phone, email and social links shown on the website and in search results.'),
+  legal: () => contentForm('legal', 'Legal pages and cookies', 'Privacy Policy, Terms and Conditions and Cookie Policy, plus the cookie notice. These are starting drafts: have a lawyer review them before relying on them.'),
   seo: () => contentForm('seo', 'Search (SEO)', 'How your website appears in Google and when the link is shared.'),
 
   branding() {

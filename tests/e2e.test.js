@@ -68,6 +68,27 @@ const smtp = new SMTPServer({
     ok(r.j.includes('Do you offer support?'), 'new FAQ shown');
     ok(r.j.includes('linkedin.com/company/signal-ai'), 'social link shown');
 
+    console.log('Legal pages, cookies and logo size');
+    for (const [u, t] of [['/privacy', 'Privacy Policy'], ['/terms', 'Terms and Conditions'], ['/cookies', 'Cookie Policy']]) {
+      r = await req('GET', u); ok(r.s === 200 && r.j.includes('<h1>' + t + '</h1>') && r.j.includes('hello@signalai.com.ng'), u + ' renders with contact details filled in');
+      ok(!/\{\{/.test(r.j), u + ' has no unfilled placeholders');
+    }
+    r = await req('GET', '/privacy-policy'); ok(r.s === 200 && r.j.includes('Privacy Policy'), 'old-style privacy URL redirects');
+    r = await req('GET', '/'); ok(/href="\/privacy"/.test(r.j) && /href="\/terms"/.test(r.j) && /href="\/cookies"/.test(r.j) && r.j.includes('data-cookie-settings') && r.j.includes('id="cookie-root"'), 'home footer links legal pages and cookie settings');
+    ok(r.j.includes('--logo-h:36px'), 'default logo height is 36px');
+    r = await req('GET', '/sitemap.xml'); ok(r.j.includes('/privacy') && r.j.includes('/terms') && r.j.includes('/cookies'), 'sitemap lists legal pages');
+    r = await req('GET', '/assets/consent.js'); ok(r.s === 200 && r.j.includes('sai_consent'), 'cookie notice script served');
+    r = await req('GET', '/api/admin/content'); const lc = r.j.content;
+    lc.brand.logoSize = '76'; lc.legal.privacy = '## Hello\n\nSee [site](javascript:alert(1)) and <img src=x onerror=alert(1)> and **bold** and [ok](https://example.com).\n\n- one\n- two';
+    r = await req('PUT', '/api/admin/content', { content: lc }); ok(r.s === 200, 'logo size and policy text saved');
+    r = await req('GET', '/'); ok(r.j.includes('--logo-h:76px'), 'logo size applied to the website');
+    r = await req('GET', '/privacy');
+    ok(r.j.includes('<h2>Hello</h2>') && r.j.includes('<strong>bold</strong>') && r.j.includes('<li>two</li>') && r.j.includes('href="https://example.com"'), 'policy markup renders');
+    ok(!r.j.includes('<img src=x') && !/href="javascript/i.test(r.j), 'policy text cannot inject HTML or javascript: links');
+    lc.brand.logoSize = '9999';
+    r = await req('PUT', '/api/admin/content', { content: lc }); ok(r.s === 400, 'invalid logo size rejected');
+    lc.brand.logoSize = '36';
+    r = await req('PUT', '/api/admin/content', { content: lc }); ok(r.s === 200, 'logo size reset');
     console.log('Uploads');
     const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
     let fd = new FormData(); fd.append('file', new Blob([png]), 'logo.png');

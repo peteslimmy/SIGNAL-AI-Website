@@ -68,6 +68,7 @@ final class Schema
                     continue;
                 }
                 $v = clean_text($raw, $f['max'] ?? 2000);
+                if ($type === 'select' && !in_array($v, array_map(fn($o) => (string)$o[0], $f['options']), true)) { $errors[] = "{$f['label']}: choose one of the listed sizes."; continue; }
                 if ($type === 'url' && !is_web_url($v)) { $errors[] = "{$f['label']}: use a full address starting with https://"; continue; }
                 if ($type === 'email' && !is_email_addr($v)) { $errors[] = "{$f['label']}: enter a valid email address."; continue; }
                 self::set($out, $f['k'], $v);

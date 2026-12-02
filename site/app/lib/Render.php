@@ -51,6 +51,8 @@ final class Render
         $e = [self::class, 'esc'];
         $b = [];
         $logoImg = $c['brand']['logo'] ? '<img src="' . $e($c['brand']['logo']) . '" alt="' . $e($c['brand']['name']) . ' logo">' : '';
+        $sz = (string)($c['brand']['logoSize'] ?? '36');
+        $b['logoCss'] = '<style>:root{--logo-h:' . (in_array($sz, ['36', '48', '60', '76', '96'], true) ? $sz : '36') . 'px}</style>';
         $b['logo'] = $logoImg ?: self::mark('#8e1022', '#fff');
         $b['suffix'] = $c['brand']['suffix'] ? ' <small>' . $e($c['brand']['suffix']) . '</small>' : '';
         $b['nameText'] = $logoImg ? '<span class="vh">' . $e($c['brand']['name']) . '</span>' : '<span>' . $e($c['brand']['name']) . $b['suffix'] . '</span>';
@@ -130,10 +132,8 @@ final class Render
         return strtolower($p['scheme']) . '://' . $p['host'] . (isset($p['port']) ? ':' . $p['port'] : '') . '/';
     }
 
-    public static function page(array $content): string
+    private static function fill(string $tpl, array $data): string
     {
-        $tpl = (string)file_get_contents(Config::get('APP_DIR') . '/views/site.html');
-        $data = $content + ['blocks' => self::blocks($content)];
         return preg_replace_callback('/\{\{\{\s*([\w.]+)\s*\}\}\}|\{\{\s*([\w.]+)\s*\}\}/', function ($m) use ($data) {
             if (($m[1] ?? '') !== '') {
                 $v = Schema::get($data, $m[1]);
@@ -142,5 +142,65 @@ final class Render
             $v = Schema::get($data, $m[2]);
             return self::esc(is_scalar($v) ? $v : '');
         }, $tpl) ?? '';
+    }
+
+    public static function page(array $content): string
+    {
+        $tpl = (string)file_get_contents(Config::get('APP_DIR') . '/views/site.html');
+        return self::fill($tpl, $content + ['blocks' => self::blocks($content)]);
+    }
+
+    public const LEGAL = [
+        '/privacy' => ['privacy', 'Privacy Policy'],
+        '/terms' => ['terms', 'Terms and Conditions'],
+        '/cookies' => ['cookies', 'Cookie Policy'],
+    ];
+
+    /* Inline formatting on text that is escaped first: **bold** and [label](https://…, mailto:…, or /path) only. */
+    private static function inline(string $t): string
+    {
+        $t = self::esc($t);
+        $t = preg_replace('/\*\*(.{1,200}?)\*\*/u', '<strong>$1</strong>', $t) ?? $t;
+        return preg_replace_callback('~\[([^\]\[]{1,120})\]\(((?:https?://|mailto:)[^\s()<>"\']{1,300}|/[A-Za-z0-9_\-/#?=&;%.]{0,200})\)~u', function ($m) {
+            $ext = $m[2][0] !== '/';
+            return '<a href="' . $m[2] . '"' . ($ext ? ' rel="noopener noreferrer"' : '') . '>' . $m[1] . '</a>';
+        }, $t) ?? $t;
+    }
+
+    /* Plain text with ## headings, - bullets and blank-line paragraphs -> safe HTML. */
+    private static function markup(string $raw): string
+    {
+        $html = '';
+        $para = [];
+        $list = [];
+        $flush = function () use (&$html, &$para, &$list) {
+            if ($para) { $html .= '<p>' . implode('<br>', array_map([self::class, 'inline'], $para)) . '</p>'; $para = []; }
+            if ($list) { $html .= '<ul>' . implode('', array_map(fn($x) => '<li>' . self::inline($x) . '</li>', $list)) . '</ul>'; $list = []; }
+        };
+        foreach (preg_split('/\R/u', $raw) ?: [] as $line) {
+            $line = rtrim($line);
+            if (trim($line) === '') { $flush(); continue; }
+            if (preg_match('/^###\s+(.+)$/u', $line, $m)) { $flush(); $html .= '<h3>' . self::inline($m[1]) . '</h3>'; continue; }
+            if (preg_match('/^##\s+(.+)$/u', $line, $m)) { $flush(); $html .= '<h2>' . self::inline($m[1]) . '</h2>'; continue; }
+            if (preg_match('/^[-*]\s+(.+)$/u', $line, $m)) { if ($para) { $flush(); } $list[] = $m[1]; continue; }
+            if ($list) $flush();
+            $para[] = trim($line);
+        }
+        $flush();
+        return $html;
+    }
+
+    /* The three legal pages. Words like {{company}} are filled from the contact details so they never go stale. */
+    public static function legal(string $path, array $c): ?string
+    {
+        if (!isset(self::LEGAL[$path])) return null;
+        [$key, $title] = self::LEGAL[$path];
+        $one = fn($v) => trim(preg_replace('/\s*\R\s*/u', ', ', (string)$v) ?? '');
+        $vals = ['company' => $c['brand']['name'], 'legalName' => $c['brand']['legalName'], 'email' => $c['contact']['email'], 'phone' => $c['contact']['phone'],
+            'address' => $one($c['contact']['address']), 'website' => $c['contact']['website'] ?: $c['seo']['url']];
+        $raw = preg_replace_callback('/\{\{(company|legalName|email|phone|address|website)\}\}/', fn($m) => (string)$vals[$m[1]], (string)($c['legal'][$key] ?? '')) ?? '';
+        $data = $c + ['blocks' => self::blocks($c) + ['legalBody' => self::markup($raw)], 'page' => [
+            'title' => $title, 'updated' => $c['legal']['updated'] ?? '', 'canonical' => rtrim(self::safeBase($c['seo']['url']), '/') . $path]];
+        return self::fill((string)file_get_contents(Config::get('APP_DIR') . '/views/legal.html'), $data);
     }
 }

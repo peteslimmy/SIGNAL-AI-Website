@@ -47,6 +47,14 @@ if ($method === 'GET' && ($path === '/' || $path === '/index.html' || $path === 
     echo Render::page(Schema::content());
     exit;
 }
+$legalAlias = ['/privacy-policy' => '/privacy', '/terms-and-conditions' => '/terms', '/terms-of-service' => '/terms', '/cookie-policy' => '/cookies'];
+if ($method === 'GET' && isset($legalAlias[$path])) { header('Location: ' . $legalAlias[$path], true, 301); exit; }
+if ($method === 'GET' && isset(Render::LEGAL[$path])) {
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-cache');
+    echo Render::legal($path, Schema::content());
+    exit;
+}
 if ($method === 'GET' && $path === '/robots.txt') {
     header('Content-Type: text/plain; charset=utf-8');
     echo "User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: " . Render::safeBase(Schema::content()['seo']['url']) . "sitemap.xml\n";
@@ -55,7 +63,8 @@ if ($method === 'GET' && $path === '/robots.txt') {
 if ($method === 'GET' && $path === '/sitemap.xml') {
     header('Content-Type: application/xml; charset=utf-8');
     $u = htmlspecialchars(Render::safeBase(Schema::content()['seo']['url']), ENT_XML1);
-    echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' . $u . '</loc><changefreq>monthly</changefreq></url></urlset>';
+    echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' . $u . '</loc><changefreq>monthly</changefreq></url>'
+        . implode('', array_map(fn($p) => '<url><loc>' . $u . $p . '</loc><changefreq>yearly</changefreq></url>', ['privacy', 'terms', 'cookies'])) . '</urlset>';
     exit;
 }
 if ($method === 'GET' && $path === '/healthz') Http::json(['ok' => true]);

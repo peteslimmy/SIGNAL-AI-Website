@@ -22,6 +22,40 @@
   ]
  },
  {
+  "tab": "branding",
+  "group": "Logo size",
+  "fields": [
+   {
+    "k": "brand.logoSize",
+    "label": "How big should the logo be?",
+    "type": "select",
+    "options": [
+     [
+      "36",
+      "Small (36 px, default)"
+     ],
+     [
+      "48",
+      "Medium (48 px)"
+     ],
+     [
+      "60",
+      "Large (60 px)"
+     ],
+     [
+      "76",
+      "Extra large (76 px)"
+     ],
+     [
+      "96",
+      "Huge (96 px)"
+     ]
+    ],
+    "hint": "Height of the logo in the header. The footer logo scales with it. On phones the header logo never goes above 52 px so the menu still fits. Use Preview website after saving."
+   }
+  ]
+ },
+ {
   "tab": "contact",
   "group": "Contact details",
   "fields": [
@@ -461,6 +495,64 @@
     "label": "Footer text",
     "type": "textarea",
     "max": 250
+   }
+  ]
+ },
+ {
+  "tab": "legal",
+  "group": "Page dates and cookie notice",
+  "fields": [
+   {
+    "k": "legal.updated",
+    "label": "Last updated (shown on all three pages)",
+    "max": 40,
+    "hint": "For example: 2 December 2026. Change it whenever you edit a policy."
+   },
+   {
+    "k": "cookie.text",
+    "label": "Cookie notice text",
+    "type": "textarea",
+    "max": 400,
+    "hint": "The short message in the banner at the bottom of the website."
+   }
+  ]
+ },
+ {
+  "tab": "legal",
+  "group": "Privacy Policy",
+  "fields": [
+   {
+    "k": "legal.privacy",
+    "label": "Privacy Policy text",
+    "type": "textarea",
+    "max": 30000,
+    "hint": "Plain text. Use ## for a heading, - for a bullet, a blank line between paragraphs, **bold**, and [label](https://link) for links. These words fill in by themselves from your contact details: {{company}} {{legalName}} {{email}} {{phone}} {{address}} {{website}}."
+   }
+  ]
+ },
+ {
+  "tab": "legal",
+  "group": "Terms and Conditions",
+  "fields": [
+   {
+    "k": "legal.terms",
+    "label": "Terms and Conditions text",
+    "type": "textarea",
+    "max": 30000,
+    "hint": "Plain text. Use ## for a heading, - for a bullet, a blank line between paragraphs, **bold**, and [label](https://link) for links. These words fill in by themselves from your contact details: {{company}} {{legalName}} {{email}} {{phone}} {{address}} {{website}}."
+   }
+  ]
+ },
+ {
+  "tab": "legal",
+  "group": "Cookie Policy",
+  "fields": [
+   {
+    "k": "legal.cookies",
+    "label": "Cookie Policy text",
+    "type": "textarea",
+    "max": 30000,
+    "hint": "Plain text. Use ## for a heading, - for a bullet, a blank line between paragraphs, **bold**, and [label](https://link) for links. These words fill in by themselves from your contact details: {{company}} {{legalName}} {{email}} {{phone}} {{address}} {{website}}."
    }
   ]
  }

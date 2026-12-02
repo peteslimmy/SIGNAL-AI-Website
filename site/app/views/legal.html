@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{page.title}} | {{brand.name}}</title>
+<meta name="description" content="{{page.title}} for {{brand.legalName}} and the website {{contact.website}}.">
+<link rel="canonical" href="{{page.canonical}}">
+<meta name="theme-color" content="#8e1022">
+{{{blocks.favicon}}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+{{{blocks.logoCss}}}
+<link rel="stylesheet" href="/assets/consent.css?v={{blocks.v}}">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#fbf6f7;--blush:#f8eef0;--line:#eedfe2;--ink:#1d0f12;--mute:#5d4a4e;--brand:#8e1022;--deep:#5c0a14;--hot:#c8102e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1100px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Sora,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.logo small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.logo img{height:var(--logo-h,36px);width:auto;max-width:min(calc(var(--logo-h,36px)*6),60vw);display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #e2c9ce;color:var(--brand);text-decoration:none;font:600 15px Inter,sans-serif}
+.back:hover{background:var(--blush)}
+main{max-width:820px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px) 64px}
+h1{font:700 clamp(32px,5vw,48px)/1.1 Sora,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.upd{color:var(--mute);margin:0 0 32px;font-size:15px}
+h2{font:600 22px/1.3 Sora,Inter,sans-serif;margin:36px 0 10px}
+h3{font:600 18px/1.3 Sora,Inter,sans-serif;margin:24px 0 8px}
+p{margin:0 0 14px}
+ul{margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+footer{border-top:1px solid var(--line);background:var(--soft)}
+.fin{max-width:1100px;margin:0 auto;padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;font-size:14px;color:var(--mute)}
+.fin nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.fin a,.linkbtn{color:var(--mute);text-decoration:none}
+.fin a:hover,.linkbtn:hover{text-decoration:underline;color:var(--brand)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+@media(max-width:600px){.logo img{height:min(var(--logo-h,36px),52px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="/" aria-label="{{brand.name}} home">{{{blocks.logo}}}{{{blocks.nameText}}}</a>
+  <a class="back" href="/">Back to website</a>
+</div></header>
+<main>
+  <h1>{{page.title}}</h1>
+  <p class="upd">Last updated: {{page.updated}}</p>
+  {{{blocks.legalBody}}}
+</main>
+<footer><div class="fin">
+  <span>© {{blocks.year}} {{brand.legalName}}</span>
+  <nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/cookies">Cookie Policy</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></nav>
+</div></footer>
+<div id="cookie-root" data-text="{{cookie.text}}" data-policy="/cookies"></div>
+<script src="/assets/consent.js?v={{blocks.v}}"></script>
+</body>
+</html>

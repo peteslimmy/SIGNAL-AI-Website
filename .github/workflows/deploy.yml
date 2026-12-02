@@ -1,4 +1,5 @@
-# Tests every change, then uploads site/ to www.signalai.com.ng over FTPS when main changes.
+# Tests every change. The live site is updated by a server-side cron job that pulls main from GitHub every 5 minutes
+# (see deploy/pull.sh). The FTPS upload below is manual only (Run workflow), because the host drops FTPS from GitHub.
 # Needs repository secrets FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings → Secrets and variables → Actions).
 name: Test and deploy
 
@@ -51,7 +52,7 @@ jobs:
 
   deploy:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: production

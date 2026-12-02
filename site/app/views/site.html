@@ -17,6 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+{{{blocks.logoCss}}}
+<link rel="stylesheet" href="/assets/consent.css?v={{blocks.v}}">
 <style>
 /* VOICE corporate fintech site, confident and exact, benchmarked on interswitch.com
    IDEA glossy 3D objects of the trade (cards, coins, shields, columns) around a living signal network
@@ -132,9 +134,16 @@ h1 .sub{display:block;margin-top:20px;font:500 clamp(18px,1.8vw,21px)/1.45 Inter
 .f1{top:-20px;right:5%}
 .f2{bottom:-20px;left:7%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.logo img{height:36px;width:auto;max-width:180px;display:block}
+.logo img{height:var(--logo-h,36px);width:auto;max-width:min(calc(var(--logo-h,36px)*6),60vw);display:block}
 .flogoimg{display:inline-flex;padding:8px 12px;border-radius:12px;background:#fff}
-.flogoimg img{height:30px}
+.flogoimg img{height:calc(var(--logo-h,36px)*.85)}
+@media(max-width:600px){.logo img{height:min(var(--logo-h,36px),52px)}.flogoimg img{height:min(calc(var(--logo-h,36px)*.85),44px)}}
+.fbase a,.linkbtn{color:inherit;text-decoration:none}
+.fbase a:hover,.linkbtn:hover{text-decoration:underline}
+.linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.flegal{display:flex;flex-wrap:wrap;gap:4px 18px}
+.fnote{font-size:13px;color:var(--mute);margin:0}
+.fnote a{color:var(--brand)}
 .addr a,footer a{text-decoration:none}
 .addr a:hover{text-decoration:underline}
 .social{display:flex;gap:16px;flex-wrap:wrap}
@@ -388,6 +397,7 @@ footer a:hover{color:#fff;text-decoration:underline}
       <label class="full" for="f-need">What do you need?<select id="f-need" name="need"><option>A gap analysis</option><option>Fintech or payment application</option><option>Agentic AI or enterprise system</option><option>Revenue assurance platform</option><option>Consulting and advisory</option><option>Something else</option></select></label>
       <label class="full" for="f-msg">Tell us about the challenge<textarea id="f-msg" name="message" maxlength="5000" required></textarea></label>
       <div class="full"><button class="btn pri" type="submit">{{hero.ctaPrimary}}</button></div>
+      <p class="fnote full">By sending this form you agree that we may use your details to reply to you, as set out in our <a href="/privacy">Privacy Policy</a>.</p>
       <p class="fmsg full" id="fmsg" aria-live="polite"></p>
     </form>
   </div>
@@ -405,9 +415,12 @@ footer a:hover{color:#fff;text-decoration:underline}
     <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#approach">Our approach</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
   </div>
   <div class="fbase"><span>© {{blocks.year}} {{brand.legalName}}. {{contact.address}}</span><span class="social">{{{blocks.social}}}</span></div>
+  <div class="fbase"><nav class="flegal" aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a><a href="/cookies">Cookie Policy</a><button type="button" class="linkbtn" data-cookie-settings>Cookie settings</button></nav></div>
 </footer>
+<div id="cookie-root" data-text="{{cookie.text}}" data-policy="/cookies"></div>
 
 <script src="/assets/vendor/three.min.js?v={{blocks.v}}"></script>
 <script src="/assets/site.js?v={{blocks.v}}"></script>
+<script src="/assets/consent.js?v={{blocks.v}}"></script>
 </body>
 </html>
