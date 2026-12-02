@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal AI | AI &amp; Fintech Software Company in Abuja, Nigeria</title>
+<meta name="description" content="Signal AI builds secure AI applications, agentic AI, payment systems and revenue assurance platforms for enterprises and state governments in Nigeria and Africa. Book a gap analysis.">
+<meta name="keywords" content="AI company Nigeria, fintech software development Nigeria, payment app developers Abuja, revenue assurance software Nigeria, agentic AI Africa, IGR solutions state government, digital transformation Nigeria">
+<link rel="canonical" href="https://www.signalai.com.ng/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Signal AI | We find the gaps. AI closes them.">
+<meta property="og:description" content="Enterprise AI, fintech and revenue assurance software for businesses and governments in Nigeria, Africa and beyond.">
+<meta property="og:url" content="https://www.signalai.com.ng/">
+<meta name="theme-color" content="#8e1022">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Signal AI","legalName":"SIGNAL AI LLP","url":"https://www.signalai.com.ng","slogan":"We find the gaps. AI closes them.","description":"AI, fintech, payment and revenue assurance software development and consulting for enterprises and governments.","address":{"@type":"PostalAddress","streetAddress":"14 Dako Close, Mabushi","addressLocality":"Abuja","addressRegion":"FCT","addressCountry":"NG"},"areaServed":["Nigeria","West Africa","Africa","United Kingdom"],"knowsAbout":["Artificial intelligence","Agentic AI","Fintech","Payment systems","Revenue assurance","Digital transformation","Cybersecurity"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE corporate fintech site, confident and exact, benchmarked on interswitch.com
+   IDEA glossy 3D objects of the trade (cards, coins, shields, columns) around a living signal network
+   PICTURE a live agent console: workflow graph that lights up step by step, a terminal visitors can type into, human approval
+   COLOUR white ground, dark red #8e1022 brand, deep #5c0a14 bands, blush #f8eef0 panels, graphite ink
+   TYPE Sora display + Inter text
+   LAYOUT full width: headline left, console right; phone: headline, actions, then console */
+:root{color-scheme:light;--bg:#fff;--soft:#fbf6f7;--blush:#f8eef0;--line:#eedfe2;--ink:#1d0f12;--mute:#5d4a4e;--brand:#8e1022;--deep:#5c0a14;--hot:#c8102e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%}
+#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.wrap{max-width:1400px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.pri{background:var(--brand);color:#fff;box-shadow:0 12px 28px -12px #8e1022}
+.pri:hover{background:#a3132a}
+.sec{border-color:#e2c9ce;color:var(--brand);background:#fff}
+.sec:hover{background:var(--blush)}
+.inv{background:#fff;color:var(--brand)}
+/* nav with mega menus */
+nav{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Sora,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.logo small{font:500 12px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.menu{display:flex;gap:4px;margin-left:auto;align-items:center}
+.menu>a,.dd>button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;font:500 15px Inter,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+.menu>a:hover,.dd>button:hover{background:var(--blush);color:var(--brand)}
+.dd{position:relative}
+.dd>button::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.panel{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,6px);width:min(620px,90vw);padding:14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px -20px #5c0a1440;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;opacity:0;visibility:hidden;transition:.18s}
+.dd:hover .panel,.dd:focus-within .panel,.dd.open .panel{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.panel a{display:block;padding:12px 14px;border-radius:12px;text-decoration:none}
+.panel a:hover{background:var(--blush)}
+.panel b{display:block;font:600 15px Sora,sans-serif;color:var(--ink)}
+.panel span{font-size:14px;color:var(--mute)}
+.nav .cta{margin-left:8px;min-height:44px}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+.burger i,.burger i::before,.burger i::after{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.mnav{display:none;padding:8px max(5vw,16px) 18px;border-top:1px solid var(--line)}
+.mnav a{display:block;padding:12px 4px;text-decoration:none;font-weight:500;border-bottom:1px solid var(--line)}
+.mnav .btn{margin-top:14px;width:100%}
+nav.open .mnav{display:block}
+/* hero: full width, agent console */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4vw,72px);padding:clamp(32px,5vw,80px) max(5vw,16px) clamp(48px,6vw,96px)}
+.heroBg{background:radial-gradient(ellipse 55% 80% at 80% 45%,#f8e1e6 0,#fff 70%)}
+h1 .tag{display:block;font-size:clamp(42px,5.6vw,72px);line-height:1.02}
+h1 .sub{display:block;margin-top:20px;font:500 clamp(18px,1.8vw,21px)/1.45 Inter,sans-serif;letter-spacing:0;color:var(--brand)}
+.hcopy p{margin-top:18px;color:var(--mute);font-size:17px;max-width:54ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.partner{margin-top:16px!important;font-size:15px!important}
+.gl .ico>svg{visibility:hidden}
+.stage{position:relative;perspective:1800px;width:100%;max-width:780px;justify-self:end}
+.console{position:relative;border-radius:22px;background:linear-gradient(180deg,#1c0c10,#120709);color:#f3e4e6;box-shadow:0 50px 90px -40px #5c0a14b0,0 0 0 1px #ffffff14 inset;transform-style:preserve-3d;transition:transform .35s ease}
+.cbar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #ffffff12;flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#c8102e}
+.dots i+i{background:#a4576a}
+.dots i+i+i{background:#e3c3c9}
+.ctitle{font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:#d8bcc1}
+.scen{display:flex;gap:4px;padding:3px;border-radius:999px;background:#ffffff10;margin-left:auto}
+.scen button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:#ecd3d7;font:600 13px Inter,sans-serif;cursor:pointer}
+.scen button[aria-pressed=true]{background:#8e1022;color:#fff}
+.sim{font-size:13px;color:#bb9aa0}
+.graph{position:relative;height:230px;margin:10px 14px 0}
+.graph.vert{height:480px}
+.graph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.edge{fill:none;stroke:#ffffff26;stroke-width:2}
+.edge.on{stroke:#ff4d5e;stroke-dasharray:6 7;animation:flow .5s linear infinite}
+.edge.done{stroke:#c2203a}
+@keyframes flow{to{stroke-dashoffset:-13}}
+.node{position:absolute;transform:translate(-50%,-50%);width:var(--nw,132px);padding:7px 6px;border-radius:10px;background:#241114;border:1px solid #ffffff1f;text-align:center;font:600 13px/1.25 Inter,sans-serif;color:#f6e9eb;transition:background .3s,border-color .3s,box-shadow .3s}
+.node span{display:block}
+.node small{display:block;margin-top:2px;font:400 12px/1.25 Inter,sans-serif;color:#c3a6ab}
+.node.on{background:#4c0f1c;border-color:#ff4d5e;box-shadow:0 0 0 4px #ff4d5e2a,0 12px 30px -8px #c8102e}
+.node.done{background:#300f17;border-color:#c2203a}
+.node.wait{border-color:#ffd0d6;animation:ask 1s ease-in-out infinite}
+.node.rej{border-color:#8a7a7d;opacity:.6}
+@keyframes ask{50%{box-shadow:0 0 0 9px #ff4d5e38}}
+.term{margin:12px 14px 0;border-radius:14px 14px 0 0;background:#0c0506;border:1px solid #ffffff12;border-bottom:0;height:160px;overflow-y:auto;padding:10px 12px 4px;font:12.5px/1.6 'JetBrains Mono',ui-monospace,monospace;scrollbar-width:thin;scrollbar-color:#5c0a14 transparent}
+.ln{white-space:pre-wrap;overflow-wrap:anywhere;color:#dcc4c8;min-height:1.65em}
+.ln.c{color:#fff}
+.ln.c::before{content:"$ ";color:#ff4d5e}
+.ln.warn{color:#ffb3bd}
+.ln.ok{color:#a9e8bf}
+.ln.ask{color:#fff;font-weight:600}
+.ln.err{color:#ff8a96}
+.ln.dim{color:#a2868c}
+.prompt{display:flex;align-items:center;gap:10px;margin:0 14px;padding:0 12px 6px;background:#0c0506;border:1px solid #ffffff12;border-top:0;border-radius:0 0 14px 14px}
+.prompt:focus-within{border-color:#ff4d5e80}
+.prompt label{font:600 14px 'JetBrains Mono',monospace;color:#ff4d5e}
+.prompt input{flex:1;min-width:0;width:auto;background:none;border:0;min-height:38px;padding:0;color:#fff;font:16px 'JetBrains Mono',ui-monospace,monospace;outline:none}
+.prompt input::placeholder{color:#93767c}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px 12px;font-size:13px;color:#e2c9cd;min-height:58px}
+.appr{display:flex;gap:8px}
+.appr[hidden]{display:none}
+.appr button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #ffffff40;background:none;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.appr .ok{background:#fff;color:#5c0a14;border-color:#fff}
+.float{position:absolute;z-index:2;padding:8px 12px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -18px #5c0a1466;font:600 13px Inter,sans-serif;color:var(--ink);transform:translateZ(70px);pointer-events:none;white-space:nowrap}
+.float::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-right:8px;vertical-align:middle}
+.f1{top:-20px;right:5%}
+.f2{bottom:-20px;left:7%}
+/* proof */
+.proof{background:var(--brand);color:#fff}
+.proof ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.proof li{font-size:15px;color:#f6dfe2;padding-left:16px;border-left:2px solid #ffffff55}
+.proof strong{display:block;font:600 18px Sora,sans-serif;color:#fff;margin-bottom:4px}
+/* approach */
+.route{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.route::before{content:"";position:absolute;top:13px;left:14px;right:14px;height:2px;background:linear-gradient(90deg,var(--deep),var(--hot))}
+.route li{position:relative;padding-top:46px}
+.route li::before{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--brand);box-shadow:0 0 0 6px #8e10221a}
+.route h3{font-size:22px}
+.route p{color:var(--mute);margin-top:8px}
+/* cards with 3D icons */
+.sol{background:var(--soft)}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:44px}
+.card{grid-column:span 2;padding:24px 26px 28px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.card.wide{grid-column:span 3}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px #5c0a1466}
+.ico{position:relative;width:120px;height:120px;margin:-6px 0 4px -10px}
+.card.wide .ico{width:140px;height:140px}
+.ico>svg{position:absolute;inset:22%;width:56%;height:56%;color:var(--brand)}
+.card p{color:var(--mute);margin-top:10px}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.sc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 16px;align-items:center;padding:18px 22px 18px 12px;border-radius:20px;border:1px solid var(--line);background:#fff;transition:box-shadow .25s,border-color .25s}
+.sc:hover,.sc.hl{border-color:#d9a8b0;box-shadow:0 20px 40px -28px #5c0a1466}
+.sc .ico{width:96px;height:96px;margin:0}
+.sc p{color:var(--mute);margin-top:6px;font-size:15px}
+/* revenue */
+.rev{background:linear-gradient(160deg,var(--deep),#3a0610);color:#fff}
+.revtop{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.rev .lead{color:#f1d6da}
+.toggle{display:flex;gap:6px;padding:5px;border-radius:999px;background:#00000033;border:1px solid #ffffff22;width:max-content;max-width:100%;flex-wrap:wrap}
+.toggle button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#f6dfe2;font:600 14px Inter,sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.readout{margin-top:14px;font-size:15px;color:#f6dfe2}
+.readout b{font:700 28px Sora,sans-serif;color:#fff;margin-right:8px;font-variant-numeric:tabular-nums}
+.flow{list-style:none;margin:44px 0 0;padding:0;display:flex;align-items:flex-start}
+.st{flex:0 0 150px;padding:16px;border-radius:14px;background:#fff;color:var(--deep);text-align:center;font:600 15px Sora,sans-serif;min-height:74px;display:grid;place-items:center;box-shadow:0 16px 30px -18px #000}
+.jn{flex:1;position:relative;height:110px;margin-top:33px}
+.jn .pipe{height:8px;border-radius:4px;background:#ffffff40;position:relative}
+.jn .pipe::after{content:"";position:absolute;left:46%;top:-3px;width:14px;height:14px;border-radius:50%;background:var(--deep);border:2px solid #ff8a97}
+.drop{position:absolute;left:calc(46% + 3px);top:10px;width:8px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffb4bc;animation:drip 1.4s infinite ease-in}
+.drop.d2{animation-delay:.7s}
+@keyframes drip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(46px);opacity:0}}
+.jn span{position:absolute;top:58px;left:0;right:0;text-align:center;font-size:13px;line-height:1.35;color:#ffd5da;padding:0 4px}
+.jn .seal{display:none;color:#fff}
+.jn .pipe{transition:background .4s,box-shadow .4s}
+.jn.ok .drop{display:none}
+.jn.ok .pipe{background:#fff;box-shadow:0 0 16px #ffffff88}
+.jn.ok .pipe::after{background:#fff;border-color:#fff}
+.jn.ok .leak{display:none}
+.jn.ok .seal{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.toggle button{transition:background .3s,color .3s}
+.note{margin-top:22px;font-size:13px;color:#e8c2c7}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.disc{display:grid;gap:14px}
+.disc div{padding:22px 24px;border-radius:18px;background:var(--blush)}
+.disc p{color:var(--mute);margin-top:6px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{padding:10px 16px;border-radius:999px;border:1px solid #e5cdd2;background:#fff;font-size:15px}
+.comply{margin-top:14px;padding:22px 24px;border-radius:18px;border:1px dashed #d8adb4;color:var(--mute);font-size:15px}
+.comply strong{color:var(--ink)}
+/* faq */
+.faq{background:var(--soft)}
+.faqg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;font:600 18px Sora,sans-serif;padding:14px 32px 14px 0;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:24px;color:var(--brand)}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding-bottom:16px}
+/* contact */
+.contact{background:var(--brand);color:#fff}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.contact .lead{color:#f6dde1}
+.addr{margin-top:28px;display:grid;gap:14px;font-size:15px;color:#f6dde1}
+.addr strong{display:block;color:#fff;font-weight:600}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:28px;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -30px #000}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+form .full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #dcc3c8;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.fmsg{font-size:14px;color:var(--brand);min-height:20px}
+footer{background:#2a050c;color:#e9cdd1;padding:56px max(5vw,16px) 28px;font-size:15px}
+.fcols{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{font:600 15px Sora,sans-serif;color:#fff;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+.flogo{color:#fff}
+.fbase{max-width:1400px;margin:40px auto 0;padding-top:20px;border-top:1px solid #ffffff1f;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:1060px){.hero{grid-template-columns:minmax(0,1fr)}.float{display:none}.menu,.nav .cta{display:none}.burger{display:grid}.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.card.wide{grid-column:span 1}.card:last-child{grid-column:1/-1}.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}.secs{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.route::before{display:none}.revtop,.about,.faqg,.cg{grid-template-columns:minmax(0,1fr);gap:32px}.flow{flex-direction:column;align-items:stretch}.st{flex:none}.jn{flex:none;height:84px;margin:0 0 0 50%;width:auto}.jn .pipe{width:8px;height:84px;position:absolute;left:-4px;top:0}.jn .pipe::after{left:-6px;top:34px}.drop{left:10px;top:38px}.jn span{top:28px;left:24px;right:auto;text-align:left;width:44vw}}
+@media(max-width:600px){.proof ul,.secs,.grid6,.route,.fcols{grid-template-columns:minmax(0,1fr)}.card:last-child{grid-column:auto}form{grid-template-columns:minmax(0,1fr);padding:20px}.sim{display:none}.scen{margin-left:0;width:100%}.scen button{flex:1}.sc{grid-template-columns:80px minmax(0,1fr)}.sc .ico{width:80px;height:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.drop,.edge.on,.node.wait{animation:none}.console{transition:none}.btn,.card,.panel{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav aria-label="Main" id="nav">
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="Signal AI home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#8e1022"/><path d="M10 21a9 9 0 0 1 14 0M7 17.5a13 13 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="24" r="2.6" fill="#fff"/></svg>
+      <span>Signal AI <small>Nigeria</small></span>
+    </a>
+    <div class="menu">
+      <div class="dd"><button type="button" aria-expanded="false">Solutions</button>
+        <div class="panel">
+          <a href="#solutions"><b>Fintech and payments</b><span>Gateways, wallets, collections and settlement</span></a>
+          <a href="#solutions"><b>Agentic AI and enterprise</b><span>AI agents with audit trails and human oversight</span></a>
+          <a href="#revenue"><b>Revenue assurance</b><span>Close leakages and grow state IGR</span></a>
+          <a href="#approach"><b>Gap analysis</b><span>Diagnose first, then transform</span></a>
+          <a href="#solutions"><b>Technology and risk consulting</b><span>Architecture, security and delivery advice</span></a>
+          <a href="#contact"><b>Talk to an expert</b><span>Book a free discovery call</span></a>
+        </div>
+      </div>
+      <div class="dd"><button type="button" aria-expanded="false">Sectors</button>
+        <div class="panel">
+          <a href="#sectors"><b>Finance and payments</b><span>Banks, fintechs and payment providers</span></a>
+          <a href="#sectors"><b>Revenue and public administration</b><span>State revenue services and IGR</span></a>
+          <a href="#sectors"><b>Healthcare</b><span>Hospitals, insurers and health agencies</span></a>
+          <a href="#sectors"><b>Government</b><span>Ministries, departments and agencies</span></a>
+          <a href="#sectors"><b>Business process outsourcing</b><span>High-volume service operations</span></a>
+          <a href="#sectors"><b>Education</b><span>Schools, universities and exam bodies</span></a>
+        </div>
+      </div>
+      <a href="#approach">Our approach</a>
+      <a href="#about">Company</a>
+    </div>
+    <a class="btn pri cta" href="#contact">Book a gap analysis</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i></button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#solutions">Solutions</a><a href="#sectors">Sectors</a><a href="#revenue">Revenue assurance</a><a href="#approach">Our approach</a><a href="#about">Company</a><a href="#faq">FAQ</a>
+    <a class="btn pri" href="#contact">Book a gap analysis</a>
+  </div>
+</nav>
+
+<div class="heroBg" id="top">
+<header class="hero">
+  <div class="hcopy">
+    <h1><span class="tag">We find the gaps. AI closes them.</span><span class="sub">Enterprise AI, fintech and revenue assurance software for businesses and governments in Nigeria, Africa and beyond.</span></h1>
+    <p>Signal AI designs, builds and deploys secure AI applications, agentic AI workflows and payment systems for private enterprises, public institutions and state governments. Every engagement starts with a gap analysis, so what we build fits how you actually work.</p>
+    <div class="ctas"><a class="btn pri" href="#contact">Book a gap analysis</a><a class="btn sec" href="#solutions">Explore our solutions</a></div>
+    <p class="partner">Let us partner with you to build an AI-driven solution that strengthens your business.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="console" id="console">
+      <div class="cbar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ctitle">signal-agent</span>
+        <div class="scen" role="group" aria-label="Choose a workflow">
+          <button type="button" data-s="revenue" aria-pressed="true">Revenue</button>
+          <button type="button" data-s="payments" aria-pressed="false">Payments</button>
+          <button type="button" data-s="health" aria-pressed="false">Health</button>
+        </div>
+        <span class="sim">Simulated demo</span>
+      </div>
+      <div class="graph" id="graph" aria-hidden="true"><svg id="edges"></svg></div>
+      <div class="term" id="term" aria-label="Agent terminal output"></div>
+      <form class="prompt" id="prompt" autocomplete="off"><label for="tin">$</label><input id="tin" spellcheck="false" autocapitalize="off" placeholder="type help, or run payments"></form>
+      <div class="cfoot"><span id="cstat" aria-live="polite">Starting the agent…</span><span class="appr" id="appr" hidden><button type="button" class="ok" id="bOk">Approve</button><button type="button" id="bNo">Reject</button></span></div>
+      <span class="float f1" aria-hidden="true">Human approval on critical steps</span>
+      <span class="float f2" aria-hidden="true">Every action written to an audit log</span>
+    </div>
+  </div>
+</header>
+</div>
+
+<section class="proof band" aria-label="Track record">
+  <ul class="wrap">
+    <li><strong>Nigeria and the UK</strong>Tailored solutions delivered for organisations in both markets.</li>
+    <li><strong>State governments</strong>Revenue systems that plug leakages and grow internally generated revenue.</li>
+    <li><strong>One expert team</strong>Technology, cybersecurity, finance and project leadership working together.</li>
+    <li><strong>Abuja headquarters</strong>Serving Nigeria, West Africa, the wider continent and global clients.</li>
+  </ul>
+</section>
+
+<section class="band sol" id="solutions">
+  <div class="wrap">
+    <h2>What we build</h2>
+    <p class="lead">Secure, auditable systems for organisations where downtime, fraud or a compliance failure is not an option.</p>
+    <div class="grid6">
+      <article class="card wide">
+        <div class="ico" data-icon="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M12 30h8"/></svg></div>
+        <h3>Fintech and payment applications</h3>
+        <p>Custom payment platforms and financial software built for high transaction volumes, reliability and security.</p>
+        <ul><li>Payment gateways, wallets and collection platforms</li><li>Transaction workflows, settlement and reconciliation</li><li>Partner, bank and switch integrations</li></ul>
+      </article>
+      <article class="card wide">
+        <div class="ico" data-icon="agent"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="8" cy="10" r="3.5"/><circle cx="40" cy="10" r="3.5"/><circle cx="8" cy="38" r="3.5"/><circle cx="40" cy="38" r="3.5"/></svg></div>
+        <h3>Agentic AI and enterprise systems</h3>
+        <p>Goal-driven AI agents and enterprise applications that take on real operational work, with audit trails and human oversight built in.</p>
+        <ul><li>Intelligent case handling and document processing</li><li>Decision support, risk scoring and anomaly detection</li><li>AI assistants for staff and customers</li></ul>
+      </article>
+      <article class="card">
+        <div class="ico" data-icon="bars"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 40h36M12 34V24M22 34V16M32 34V20"/></svg></div>
+        <h3>Revenue assurance and public-sector platforms</h3>
+        <p>Systems for state governments and institutions that track every obligation, close leakages and improve collection.</p>
+      </article>
+      <article class="card">
+        <div class="ico" data-icon="lens"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/></svg></div>
+        <h3>Gap analysis and digital transformation</h3>
+        <p>A full review of processes, systems and compliance, followed by a practical roadmap and the software to deliver it.</p>
+      </article>
+      <article class="card">
+        <div class="ico" data-icon="shield"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M24 5l16 6v12c0 10-7 17-16 20C15 40 8 33 8 23V11z"/><path d="M17 24l5 5 9-10"/></svg></div>
+        <h3>Technology, risk and business consulting</h3>
+        <p>Advice on architecture, security readiness, financial alignment and programme delivery for leadership teams.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <h2>Diagnosis before deployment</h2>
+    <p class="lead">Difficult problems rarely fail for lack of tools. They fail when teams rush past the root cause. We never force generic software onto complex operations: we study your business, your regulators and your data first, then build what fits.</p>
+    <ol class="route">
+      <li><h3>Diagnose</h3><p>We audit how work actually moves: processes, systems, data flows, compliance obligations and the places where value or revenue leaks.</p></li>
+      <li><h3>Design</h3><p>We architect a solution around your operations, regulations and budget, with security built in from the first diagram.</p></li>
+      <li><h3>Deploy</h3><p>We build, integrate and launch in controlled stages, train your people, and keep humans in charge of critical decisions.</p></li>
+      <li><h3>Assure</h3><p>We measure results against the gaps we found, monitor performance, and keep improving the system as you grow.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band sol" id="sectors">
+  <div class="wrap">
+    <h2>Built for high-stakes sectors</h2>
+    <p class="lead">We design each system for the rules, risks and people of the sector it serves.</p>
+    <div class="secs">
+      <div class="sc" id="s0"><div class="ico" data-icon="coins"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14v20c0 3 6 5 14 5s14-2 14-5V14"/></svg></div><div><h3>Finance and payments</h3><p>Payment platforms, fraud and risk analytics, reconciliation and compliance automation.</p></div></div>
+      <div class="sc" id="s1"><div class="ico" data-icon="receipt"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5h24v38l-4-3-4 3-4-3-4 3-4-3-4 3z"/><path d="M18 15h12M18 22h12M18 29h8"/></svg></div><div><h3>Revenue and public administration</h3><p>Taxpayer enumeration, assessment, billing, collection and real-time revenue dashboards.</p></div></div>
+      <div class="sc" id="s2"><div class="ico" data-icon="cross"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z"/></svg></div><div><h3>Healthcare</h3><p>Patient and records workflows, claims processing and operational analytics with strong data protection.</p></div></div>
+      <div class="sc" id="s3"><div class="ico" data-icon="building"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 18L24 7l18 11M10 18v18M19 18v18M29 18v18M38 18v18M5 40h38"/></svg></div><div><h3>Government and public sector</h3><p>Citizen services, case management and secure data platforms for ministries and agencies.</p></div></div>
+      <div class="sc" id="s4"><div class="ico" data-icon="chat"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 10h32v22H20l-8 7v-7H8z"/></svg></div><div><h3>Business process outsourcing</h3><p>AI agents that triage, route and resolve high volumes of work with consistent quality.</p></div></div>
+      <div class="sc" id="s5"><div class="ico" data-icon="cap"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v10c4 4 20 4 24 0V22"/></svg></div><div><h3>Education</h3><p>Admissions, fees, student records and learning support tools for schools and institutions.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rev" id="revenue">
+  <div class="wrap">
+    <div class="revtop">
+      <div>
+        <h2>Plug the leaks. Grow internally generated revenue.</h2>
+        <p class="lead">Nigerian state governments use our tailored revenue systems to see every obligation from registration to reconciliation and close the points where money escapes.</p>
+      </div>
+      <div>
+        <div class="toggle" role="group" aria-label="Revenue chain view">
+          <button type="button" id="tLeak" aria-pressed="true">Without assurance</button>
+          <button type="button" id="tSeal" aria-pressed="false">With Signal AI</button>
+        </div>
+        <p class="readout" aria-live="polite"><b id="leakN">4</b><span id="leakT">open leakage points in the revenue chain</span></p>
+      </div>
+    </div>
+    <ol class="flow" id="flow">
+      <li class="st">Taxpayer register</li>
+      <li class="jn"><div class="pipe"></div><i class="drop"></i><i class="drop d2"></i><span class="leak">Unregistered payers</span><span class="seal">AI-assisted enumeration</span></li>
+      <li class="st">Assessment</li>
+      <li class="jn"><div class="pipe"></div><i class="drop"></i><i class="drop d2"></i><span class="leak">Under-assessment</span><span class="seal">Rules-based assessment</span></li>
+      <li class="st">Billing</li>
+      <li class="jn"><div class="pipe"></div><i class="drop"></i><i class="drop d2"></i><span class="leak">Unbilled obligations</span><span class="seal">Automated billing</span></li>
+      <li class="st">Payment</li>
+      <li class="jn"><div class="pipe"></div><i class="drop"></i><i class="drop d2"></i><span class="leak">Unremitted collections</span><span class="seal">Real-time reconciliation</span></li>
+      <li class="st">Treasury</li>
+    </ol>
+    <p class="note">A simplified view of a typical state revenue chain. Every engagement starts by mapping your own.</p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>One team, three disciplines</h2>
+      <p class="lead">SIGNAL AI LLP is a registered technology, AI engineering, fintech and advisory partnership headquartered in Abuja. Our strength is combining perspectives that usually work in silos, so the systems we build are secure, commercially sound and delivered on time.</p>
+      <h3 style="margin-top:36px">Who we serve</h3>
+      <div class="chips"><span>C-suite executives</span><span>IT and operations leaders</span><span>Government agencies</span><span>State revenue services</span><span>Fintechs and banks</span><span>SME founders</span></div>
+      <p class="lead" style="font-size:16px">No organisation is too small to start a conversation, and no operational challenge is too complex to engineer around.</p>
+    </div>
+    <div class="disc">
+      <div><h3>Technology and cybersecurity</h3><p>Security-first architecture, data protection and operational integrity, with an eye for detail in every layer.</p></div>
+      <div><h3>Investment and finance</h3><p>Roadmaps grounded in commercial viability, financial control and measurable return.</p></div>
+      <div><h3>Project and business consulting</h3><p>Complex stakeholder needs and regulatory realities turned into disciplined execution.</p></div>
+      <p class="comply"><strong>Compliance by design.</strong> We build to the frameworks your regulators and auditors use, including the Nigeria Data Protection Act 2023, CBN guidelines, PCI DSS and ISO/IEC 27001.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap faqg">
+    <div><h2>Questions we often hear</h2><p class="lead">If yours isn't here, ask us directly. A first conversation costs nothing.</p></div>
+    <div>
+      <details open><summary>What does Signal AI do?</summary><p>We are an AI and fintech software company in Abuja, Nigeria. We design, build and deploy AI applications, agentic AI workflows, payment systems and revenue assurance platforms, and we advise organisations on technology, risk and transformation.</p></details>
+      <details><summary>Where do you work?</summary><p>We are headquartered in Abuja and serve clients across Nigeria, West Africa, the wider African continent and international markets, including the United Kingdom.</p></details>
+      <details><summary>How does a gap analysis work?</summary><p>We review how work flows through your organisation, the systems and data behind it, your regulatory obligations and where value or revenue is lost. You receive clear findings and a practical roadmap before any software is built.</p></details>
+      <details><summary>Is agentic AI safe for regulated sectors?</summary><p>Yes, when it is designed properly. Our agents work within defined permissions, log every action for audit, and hand critical decisions to people. Security and data protection are part of the design from day one.</p></details>
+      <details><summary>Do you work with small businesses?</summary><p>Yes. Alongside large enterprises and governments, we help SME founders start with a focused, affordable improvement project and scale from there.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cg">
+    <div>
+      <h2>Let us partner with you</h2>
+      <p class="lead">Whether you are leading a state revenue initiative, scaling a fintech platform, modernising operations in Nigeria, the UK or across Africa, or starting a focused improvement project, let us partner with you to build an AI-driven solution that strengthens your business.</p>
+      <div class="addr">
+        <div><strong>Head office</strong>14 Dako Close, Mabushi, Abuja, FCT, Nigeria</div>
+        <div><strong>Website</strong><a href="https://www.signalai.com.ng">www.signalai.com.ng</a></div>
+      </div>
+    </div>
+    <form id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave empty <input name="bot-field"></label></p>
+      <label for="f-name">Full name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-org">Organisation<input id="f-org" name="organisation" autocomplete="organization"></label>
+      <label for="f-email">Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full" for="f-need">What do you need?<select id="f-need" name="need"><option>A gap analysis</option><option>Fintech or payment application</option><option>Agentic AI or enterprise system</option><option>Revenue assurance platform</option><option>Consulting and advisory</option><option>Something else</option></select></label>
+      <label class="full" for="f-msg">Tell us about the challenge<textarea id="f-msg" name="message" required></textarea></label>
+      <div class="full"><button class="btn pri" type="submit">Book a gap analysis</button></div>
+      <p class="fmsg full" id="fmsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="fcols">
+    <div>
+      <a class="logo flogo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#fff"/><path d="M10 21a9 9 0 0 1 14 0M7 17.5a13 13 0 0 1 20 0" fill="none" stroke="#8e1022" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="24" r="2.6" fill="#8e1022"/></svg>Signal AI</a>
+      <p style="margin-top:14px;max-width:34ch">We find the gaps. AI closes them. Enterprise AI, fintech and revenue assurance from Abuja to the world.</p>
+    </div>
+    <div><h4>Solutions</h4><ul><li><a href="#solutions">Fintech and payments</a></li><li><a href="#solutions">Agentic AI</a></li><li><a href="#revenue">Revenue assurance</a></li><li><a href="#approach">Gap analysis</a></li><li><a href="#solutions">Consulting</a></li></ul></div>
+    <div><h4>Sectors</h4><ul><li><a href="#sectors">Finance and payments</a></li><li><a href="#sectors">Public revenue</a></li><li><a href="#sectors">Healthcare</a></li><li><a href="#sectors">Government</a></li><li><a href="#sectors">BPO and education</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#approach">Our approach</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  </div>
+  <div class="fbase"><span>© 2026 SIGNAL AI LLP. 14 Dako Close, Mabushi, Abuja, FCT, Nigeria.</span><a href="https://www.signalai.com.ng">www.signalai.com.ng</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* menus */
+const navEl=document.getElementById('nav'),burger=document.getElementById('burger');
+burger.addEventListener('click',()=>{const o=navEl.classList.toggle('open');burger.setAttribute('aria-expanded',String(o));});
+for(const a of document.querySelectorAll('.mnav a'))a.addEventListener('click',()=>{navEl.classList.remove('open');burger.setAttribute('aria-expanded','false');});
+for(const d of document.querySelectorAll('.dd')){const b=d.querySelector('button');b.addEventListener('click',()=>{const o=d.classList.toggle('open');b.setAttribute('aria-expanded',String(o));});d.addEventListener('mouseleave',()=>{d.classList.remove('open');b.setAttribute('aria-expanded','false');});}
+
+/* revenue chain: switches by itself while on screen; a click pauses it for a while */
+const flow=document.getElementById('flow'),tL=document.getElementById('tLeak'),tS=document.getElementById('tSeal'),nE=document.getElementById('leakN'),nT=document.getElementById('leakT');
+const joints=[...flow.querySelectorAll('.jn')];
+let sealed=false,stagger=[],userAt=0,revTimer=0;
+const setRev=(s,instant)=>{
+  sealed=s;stagger.forEach(clearTimeout);stagger=[];
+  tL.setAttribute('aria-pressed',String(!s));tS.setAttribute('aria-pressed',String(s));
+  nT.textContent=s?'open leakage points: every stage tracked and reconciled':'open leakage points in the revenue chain';
+  const order=s?joints:[...joints].reverse();
+  order.forEach((j,i)=>{const go=()=>{j.classList.toggle('ok',s);nE.textContent=String(joints.filter(x=>!x.classList.contains('ok')).length);};if(instant||RM)go();else stagger.push(setTimeout(go,i*380));});
+};
+tL.addEventListener('click',()=>{userAt=Date.now();setRev(false,true);});
+tS.addEventListener('click',()=>{userAt=Date.now();setRev(true);});
+const revTick=()=>{if(document.hidden||Date.now()-userAt<12000)return;setRev(!sealed);};
+const revSec=document.getElementById('revenue');
+const rio=new IntersectionObserver(es=>{clearInterval(revTimer);revTimer=0;if(es[0].isIntersecting&&!RM){revTimer=setInterval(revTick,4200);}});
+rio.observe(revSec);
+
+/* form */
+const form=document.getElementById('cform'),fmsg=document.getElementById('fmsg');
+form.addEventListener('submit',e=>{if(/signalai\.com\.ng$|netlify\.app$/.test(location.hostname))return;e.preventDefault();fmsg.textContent='Preview only: this form starts sending enquiries once the site is live on signalai.com.ng.';});
+
+/* agent console: workflow graph + interactive terminal */
+{
+const SC={
+  revenue:{cmd:'signal run revenue-assurance --state demo',
+    nodes:['Tax records','Planner agent','Data agent','Compliance agent','Risk model','Officer approval','Bills issued'],
+    subs:['12,480 new rows','sets the goal','matches registry','checks the law','scores accounts','human in the loop','billing system'],
+    steps:[[0,'m','loading 12,480 taxpayer records … done'],[1,'m','planner: goal = find unbilled and under-assessed obligations'],[2,'m','data-agent: matched 11,902 records to the business registry'],[3,'m','compliance-agent: checked rates against the revenue law schedule … ok'],[4,'warn','risk-model: flagged 578 under-assessed accounts'],[5,'ask','issue 578 corrected bills?'],[6,'m','billing: 578 corrected bills generated and queued'],[-1,'ok','✓ done · every step written to the audit log']],
+    reject:'officer rejected: bills held, notes sent back to the planner'},
+  payments:{cmd:'signal run fraud-triage --stream card-payments',
+    nodes:['Payment stream','Planner agent','Pattern agent','KYC agent','Fraud model','Analyst review','Payments released'],
+    subs:['3,214 tx a minute','sets the goal','spots odd flows','verifies identity','scores risk','human in the loop','settlement'],
+    steps:[[0,'m','streaming card payments · 3,214 transactions a minute'],[1,'m','planner: goal = stop fraud without blocking good customers'],[2,'m','pattern-agent: 41 transactions show velocity or location anomalies'],[3,'m','kyc-agent: 33 match verified customers, 8 do not'],[4,'warn','fraud-model: 8 transactions held, risk score above 0.9'],[5,'ask','block 8 transactions and notify the bank?'],[6,'m','settlement: 3,206 payments released, 8 blocked, customers notified'],[-1,'ok','✓ done · each decision explained and logged for audit']],
+    reject:'analyst rejected: transactions released, feedback sent to the model'},
+  health:{cmd:'signal run claims-review --batch today',
+    nodes:['New claims','Planner agent','Document agent','Policy agent','Anomaly model','Medical officer','Claims settled'],
+    subs:['940 submitted','sets the goal','reads the forms','checks cover','finds outliers','human in the loop','payments'],
+    steps:[[0,'m','received 940 insurance claims with scanned documents'],[1,'m','planner: goal = settle valid claims fast, route doubtful ones'],[2,'m','document-agent: read diagnosis, procedure and cost from 940 forms'],[3,'m','policy-agent: 902 claims covered, 38 need a cover check'],[4,'warn','anomaly-model: 6 claims priced far above the tariff'],[5,'ask','settle 896 claims and query 44?'],[6,'m','payments: 896 claims settled, 44 returned with reasons'],[-1,'ok','✓ done · patient data masked in every log line']],
+    reject:'medical officer rejected: batch held for manual review'}
+};
+const ORDER=['revenue','payments','health'];
+const HELP=['commands:','  run revenue     revenue leakage check for a state','  run payments    real-time payment fraud triage','  run health      insurance claims review','  approve         approve a pending step','  reject          reject a pending step','  about           what Signal AI does','  contact         how to reach us','  clear           clear the screen'];
+const EDGES=[[0,1],[1,2],[1,3],[1,4],[2,5],[3,5],[4,5],[5,6]];
+const LH=[[.08,.5],[.28,.5],[.5,.16],[.5,.5],[.5,.84],[.72,.5],[.92,.5]],LV=[[.5,.07],[.5,.26],[.17,.49],[.5,.49],[.83,.49],[.5,.72],[.5,.93]];
+const graph=document.getElementById('graph'),svgE=document.getElementById('edges'),term=document.getElementById('term'),tin=document.getElementById('tin'),cstat=document.getElementById('cstat'),appr=document.getElementById('appr'),con=document.getElementById('console'),stage=document.getElementById('stage');
+const scenBtns=[...document.querySelectorAll('.scen button')];
+const nodeEls=[];for(let i=0;i<7;i++){const d=document.createElement('div');d.className='node';d.append(document.createElement('span'),document.createElement('small'));graph.appendChild(d);nodeEls.push(d);}
+const edgeEls=EDGES.map(()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','edge');svgE.appendChild(p);return p;});
+let lastW=-1,raf=0;
+const layout=()=>{raf=0;const W=graph.clientWidth;if(!W||W===lastW)return;lastW=W;const vert=W<520,H=vert?480:230;graph.classList.toggle('vert',vert);const L=vert?LV:LH,nw=vert?Math.min(150,(W-16)/3-8):Math.min(140,W*.19);graph.style.setProperty('--nw',nw+'px');nodeEls.forEach((n,i)=>{n.style.left=L[i][0]*100+'%';n.style.top=L[i][1]*100+'%';});EDGES.forEach(([a,b],k)=>{const x1=L[a][0]*W,y1=L[a][1]*H,x2=L[b][0]*W,y2=L[b][1]*H,m=vert?(y1+y2)/2:(x1+x2)/2;edgeEls[k].setAttribute('d',vert?`M${x1},${y1} C${x1},${m} ${x2},${m} ${x2},${y2}`:`M${x1},${y1} C${m},${y1} ${m},${y2} ${x2},${y2}`);});};
+const gro=new ResizeObserver(()=>{if(!raf)raf=requestAnimationFrame(layout);});gro.observe(graph);layout();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const print=(cls,txt)=>{const d=document.createElement('div');d.className='ln '+cls;d.textContent=txt;term.appendChild(d);while(term.children.length>90)term.firstChild.remove();term.scrollTop=term.scrollHeight;return d;};
+const done=new Set();
+const setScen=k=>{const s=SC[k];done.clear();nodeEls.forEach((n,i)=>{n.firstChild.textContent=s.nodes[i];n.lastChild.textContent=s.subs[i];n.className='node';});edgeEls.forEach(e=>e.setAttribute('class','edge'));scenBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));};
+const act=n=>{nodeEls[n].classList.add('on');EDGES.forEach(([a,b],k)=>{if(b===n&&done.has(a))edgeEls[k].setAttribute('class','edge on');});};
+const fin=n=>{nodeEls[n].classList.remove('on','wait');nodeEls[n].classList.add('done');done.add(n);EDGES.forEach(([a,b],k)=>{if(b===n&&done.has(a))edgeEls[k].setAttribute('class','edge done');});};
+let runId=0,waiting=null,touched=false,cur='revenue';
+const decide=ok=>{if(!waiting)return false;const w=waiting;waiting=null;appr.hidden=true;cstat.textContent=ok?'Approved. Continuing…':'Rejected by the reviewer.';w(ok);return true;};
+const next=async id=>{if(touched||RM)return;await sleep(5000);if(id!==runId||touched)return;run(ORDER[(ORDER.indexOf(cur)+1)%3]);};
+const run=async k=>{
+  const id=++runId;cur=k;waiting=null;appr.hidden=true;setScen(k);const s=SC[k];
+  if(term.children.length)print('dim','');
+  const line=print('c','');
+  if(RM)line.textContent=s.cmd;else for(let i=1;i<=s.cmd.length;i++){if(id!==runId)return;line.textContent=s.cmd.slice(0,i);await sleep(16);}
+  cstat.textContent='Agent running…';const t0=performance.now();
+  for(const [n,cls,txt] of s.steps){
+    await sleep(RM?120:720);if(id!==runId)return;
+    if(n>=0)act(n);
+    if(cls==='ask'){
+      nodeEls[n].classList.add('wait');print('ask','? approval needed: '+txt);cstat.textContent='Approval needed: '+txt;appr.hidden=false;
+      const ok=await new Promise(res=>{waiting=res;if(!touched&&!RM)setTimeout(()=>{if(waiting===res&&id===runId){print('dim','(auto-approved in the demo because nobody is at the keyboard)');decide(true);}},2800);});
+      if(id!==runId)return;
+      if(!ok){nodeEls[n].classList.remove('on','wait');nodeEls[n].classList.add('rej');print('err','✗ '+s.reject);cstat.textContent='Stopped by the reviewer. Nothing was changed.';return;}
+      print('ok','✓ approved by a person');
+    }else print(cls,(n>=0?'› ':'')+txt);
+    if(n>=0)fin(n);
+  }
+  cstat.textContent='Finished in '+((performance.now()-t0)/1000).toFixed(1)+'s. Type help to try it yourself.';
+  next(id);
+};
+const command=raw=>{const [a,b]=raw.toLowerCase().split(/\s+/);
+  if(a==='help')HELP.forEach(l=>print('m',l));
+  else if(a==='run'){const k=b==='fraud'?'payments':b==='claims'?'health':b;if(SC[k])run(k);else print('err','unknown workflow. try: run revenue, run payments or run health');}
+  else if(a==='approve'||a==='reject'){if(!decide(a==='approve'))print('m','nothing is waiting for approval');}
+  else if(a==='clear')term.textContent='';
+  else if(a==='about')print('m','Signal AI builds AI agents, payment systems and revenue platforms for enterprises and governments in Nigeria, Africa and beyond. Every project starts with a gap analysis.');
+  else if(a==='contact')print('m','14 Dako Close, Mabushi, Abuja · www.signalai.com.ng · or use the form at the bottom of this page');
+  else if(a==='status')print('m',cstat.textContent);
+  else print('err','command not found: '+a+'. type help');};
+document.getElementById('prompt').addEventListener('submit',e=>{e.preventDefault();const v=tin.value.trim();tin.value='';if(!v)return;touched=true;print('c',v);command(v);});
+scenBtns.forEach(b=>b.addEventListener('click',()=>{touched=true;run(b.dataset.s);}));
+document.getElementById('bOk').addEventListener('click',()=>{touched=true;print('c','approve');decide(true);});
+document.getElementById('bNo').addEventListener('click',()=>{touched=true;print('c','reject');decide(false);});
+if(!RM&&matchMedia('(hover:hover)').matches){stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;con.style.transform=`rotateY(${x*6}deg) rotateX(${-y*4}deg)`;});stage.addEventListener('pointerleave',()=>{con.style.transform='';});}
+setScen('revenue');print('dim','Signal AI agent runtime · simulated demo');print('dim','type help to see what you can do');
+setTimeout(()=>run('revenue'),700);
+}
+
+/* 3D: one shared WebGL canvas renders every scene inside its own page element */
+const canvas=document.getElementById('gl');
+let renderer=null;
+try{if(window.THREE)renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});}catch(err){renderer=null;}
+if(!renderer){canvas.remove();}
+else{
+document.documentElement.classList.add('gl');
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=.98;
+renderer.setClearColor(0x000000,0);
+const C=h=>new THREE.Color(h).convertSRGBToLinear();
+/* studio reflections */
+const env=(()=>{const pm=new THREE.PMREMGenerator(renderer),s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.BoxGeometry(12,12,12),new THREE.MeshBasicMaterial({color:C(0x5e5254),side:THREE.BackSide})));
+  const panel=(x,y,z,w,h,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k,k),toneMapped:false,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m);};
+  panel(0,5.5,0,6,6,5);panel(-5.5,1,2,3,5,3.5);panel(5.5,2,-1,3,4,2);panel(0,1,5.5,5,2,1.4);
+  const t=pm.fromScene(s,.04).texture;pm.dispose();return t;})();
+const tex=(fn)=>{const c=document.createElement('canvas');c.width=c.height=128;fn(c.getContext('2d'));return new THREE.CanvasTexture(c);};
+const dotT=tex(g=>{g.fillStyle='#fff';g.beginPath();g.arc(64,64,58,0,7);g.fill();});
+const ringT=tex(g=>{g.strokeStyle='#fff';g.lineWidth=16;g.beginPath();g.arc(64,64,48,0,7);g.stroke();});
+const shadowT=tex(g=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(70,8,18,.38)');gr.addColorStop(1,'rgba(70,8,18,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);});
+const mkScene=()=>{const s=new THREE.Scene();s.environment=env;const d=new THREE.DirectionalLight(0xffffff,1.1);d.position.set(3,6,5);s.add(d,new THREE.HemisphereLight(0xffffff,0xf1dde0,.5));return s;};
+const M={
+  red:new THREE.MeshPhysicalMaterial({color:C(0x7f0d1e),roughness:.28,metalness:.1,clearcoat:1,clearcoatRoughness:.1}),
+  redF:new THREE.MeshPhysicalMaterial({color:C(0x7f0d1e),roughness:.25,metalness:.15,clearcoat:1,clearcoatRoughness:.1,flatShading:true}),
+  deep:new THREE.MeshPhysicalMaterial({color:C(0x5c0a14),roughness:.32,metalness:.15,clearcoat:.9}),
+  white:new THREE.MeshPhysicalMaterial({color:C(0xf4e9eb),roughness:.3,clearcoat:.8,clearcoatRoughness:.2}),
+  silver:new THREE.MeshStandardMaterial({color:C(0xe0dadb),metalness:1,roughness:.2}),
+  tok:new THREE.MeshPhysicalMaterial({color:C(0xe2bcc3),roughness:.3,clearcoat:1,clearcoatRoughness:.15}),
+  glass:new THREE.MeshPhysicalMaterial({color:C(0xffffff),roughness:.05,transparent:true,opacity:.3,clearcoat:1})
+};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;};
+const ex=(shape,d,b=.05)=>{const g=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:4,curveSegments:18});g.center();return g;};
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o;};
+const box=(w,h,d,m,x,y,z)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y,z);
+const coin=(m,r=.42,h=.12)=>{const g=new THREE.Group();g.add(mesh(new THREE.CylinderGeometry(r,r,h,48),m));const rim=mesh(new THREE.TorusGeometry(r*.74,.025,8,48),M.white,0,h/2+.004,0);rim.rotation.x=Math.PI/2;g.add(rim);return g;};
+const ICONS={
+  card(){const g=new THREE.Group();g.add(mesh(ex(rr(2.2,1.4,.2),.06),M.red));g.add(mesh(ex(rr(.42,.32,.06),.03,.015),M.silver,-.62,.18,.1));g.add(box(.9,.08,.02,M.white,-.38,-.32,.1));g.add(box(.5,.08,.02,M.white,-.58,-.48,.1));const c=coin(M.silver);c.rotation.x=Math.PI/2;c.position.set(.85,-.55,.32);g.add(c);g.rotation.set(-.12,-.4,.06);return g;},
+  agent(){const g=new THREE.Group();g.add(mesh(new THREE.IcosahedronGeometry(.62,0),M.redF));const orb=new THREE.Group();g.add(orb);[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]].forEach(d=>{const v=new THREE.Vector3(...d).normalize().multiplyScalar(1.18);orb.add(mesh(new THREE.SphereGeometry(.21,32,24),M.white,v.x,v.y,v.z));const cy=mesh(new THREE.CylinderGeometry(.03,.03,v.length(),10),M.silver);cy.position.copy(v).multiplyScalar(.5);cy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());orb.add(cy);});g.userData.spin=orb;return g;},
+  bars(){const g=new THREE.Group();const b=mesh(ex(rr(2.3,1.3,.2),.1),M.white,0,-.75,0);b.rotation.x=-Math.PI/2;g.add(b);[.5,.85,1.2,1.65].forEach((h,i)=>{const m=i===3?M.red:i===2?M.deep:M.silver;g.add(mesh(ex(rr(.34,h,.07),.34,.03),m,-.78+i*.52,-.68+h/2,0));});const c=coin(M.red,.26,.08);c.rotation.x=Math.PI/2;c.position.set(.78,1.25,0);g.add(c);g.rotation.set(.15,-.45,0);return g;},
+  lens(){const g=new THREE.Group();const r=mesh(new THREE.TorusGeometry(.62,.13,24,64),M.red,-.2,.2,0);g.add(r);const d=mesh(new THREE.CylinderGeometry(.6,.6,.03,48),M.glass,-.2,.2,0);d.rotation.x=Math.PI/2;g.add(d);g.add(mesh(new THREE.SphereGeometry(.13,24,16),M.deep,-.2,.2,0));const h=mesh(new THREE.CylinderGeometry(.12,.15,1,24),M.deep,.5,-.52,0);h.rotation.z=Math.PI/4;g.add(h);g.rotation.y=-.35;return g;},
+  shield(){const g=new THREE.Group(),s=new THREE.Shape();s.moveTo(0,1.05);s.bezierCurveTo(.35,.9,.6,.85,.85,.82);s.lineTo(.85,.1);s.bezierCurveTo(.85,-.5,.4,-.85,0,-1.05);s.bezierCurveTo(-.4,-.85,-.85,-.5,-.85,.1);s.lineTo(-.85,.82);s.bezierCurveTo(-.6,.85,-.35,.9,0,1.05);g.add(mesh(ex(s,.22,.07),M.red));const k=new THREE.Shape();k.moveTo(-.42,.02);k.lineTo(-.12,-.3);k.lineTo(.45,.32);k.lineTo(.32,.44);k.lineTo(-.12,-.06);k.lineTo(-.3,.14);k.closePath();g.add(mesh(ex(k,.08,.03),M.white,0,.02,.2));g.rotation.y=-.3;return g;},
+  coins(){const g=new THREE.Group();[-.55,-.4,-.25,-.1].forEach((y,i)=>{const c=coin(M.silver,.6,.14);c.position.set(-.35+(i%2)*.04,y,0);g.add(c);});const r=coin(M.red,.55,.14);r.rotation.x=Math.PI/2;r.rotation.z=.2;r.position.set(.55,.15,.25);g.add(r);g.rotation.set(.2,-.3,0);return g;},
+  receipt(){const g=new THREE.Group();g.add(mesh(ex(rr(1.3,1.8,.12),.06),M.white));[.45,.2,-.05].forEach((y,i)=>g.add(box(i===2?.5:.8,.1,.03,i?M.deep:M.red,i===2?-.15:0,y,.08)));const c=coin(M.red,.36,.12);c.rotation.x=Math.PI/2;c.position.set(.55,-.65,.3);g.add(c);g.rotation.set(-.08,-.35,.05);return g;},
+  cross(){const g=new THREE.Group();g.add(mesh(ex(rr(1.9,1.9,.4),.12),M.white,0,0,-.22));g.add(mesh(ex(rr(1.4,.48,.12),.28,.05),M.red,0,0,.05));g.add(mesh(ex(rr(.48,1.4,.12),.28,.05),M.red,0,0,.05));g.rotation.y=-.35;return g;},
+  building(){const g=new THREE.Group();g.add(box(2.3,.12,1.1,M.white,0,-.95,0));g.add(box(2.05,.14,.95,M.white,0,-.82,0));[-.72,-.24,.24,.72].forEach(x=>g.add(mesh(new THREE.CylinderGeometry(.11,.12,1.05,24),M.white,x,-.22,0)));g.add(box(2.05,.14,.95,M.deep,0,.36,0));const t=new THREE.Shape();t.moveTo(-1.08,0);t.lineTo(1.08,0);t.lineTo(0,.55);t.closePath();g.add(mesh(ex(t,.85,.03),M.red,0,.68,0));g.rotation.set(.12,-.5,0);return g;},
+  chat(){const g=new THREE.Group();g.add(mesh(ex(rr(1.2,.8,.25),.14),M.red,.55,.55,-.3));g.add(mesh(ex(rr(1.9,1.2,.35),.18),M.white,-.1,-.1,.05));const t=new THREE.Shape();t.moveTo(0,0);t.lineTo(.4,0);t.lineTo(0,-.38);t.closePath();g.add(mesh(ex(t,.18,.02),M.white,-.65,-.82,.05));[-.6,-.1,.4].forEach(x=>g.add(mesh(new THREE.SphereGeometry(.14,24,16),M.red,x,-.1,.24)));g.rotation.y=-.3;return g;},
+  cap(){const g=new THREE.Group();const b=box(1.8,.1,1.8,M.deep,0,.3,0);b.rotation.y=Math.PI/4;g.add(b);g.add(mesh(new THREE.CylinderGeometry(.62,.68,.55,40),M.red,0,-.02,0));g.add(mesh(new THREE.SphereGeometry(.08,16,12),M.silver,0,.38,0));g.add(mesh(new THREE.CylinderGeometry(.025,.025,.7,8),M.silver,.95,0,0));g.add(mesh(new THREE.SphereGeometry(.1,16,12),M.silver,.95,-.38,0));g.rotation.x=.35;return g;}
+};
+/* normalise an icon to a common size and centre */
+const build=(name,size)=>{const inner=ICONS[name](),wrapG=new THREE.Group();wrapG.add(inner);const b=new THREE.Box3().setFromObject(wrapG),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());const k=size/Math.max(s.x,s.y,s.z);inner.position.sub(c);wrapG.scale.setScalar(k);wrapG.userData.spin=inner.userData.spin;return wrapG;};
+const views=[];
+/* card icons */
+for(const el of document.querySelectorAll('.ico[data-icon]')){
+  const scene=mkScene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,1,7.2);cam.lookAt(0,-.1,0);
+  const pivot=new THREE.Group(),icon=build(el.dataset.icon,2.5);pivot.add(icon);scene.add(pivot);
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:shadowT,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-1.45;scene.add(sh);
+  const v={el,scene,cam,ph:Math.random()*6,hx:0,hy:0,hover:false};
+  const host=el.closest('.card,.sc')||el;
+  host.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();v.hx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width-.5));v.hy=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height-.5));v.hover=true;});
+  host.addEventListener('pointerleave',()=>{v.hover=false;});
+  v.update=(dt,t)=>{const ty=v.hover?v.hx*1.3:(RM?0:Math.sin(t*.6+v.ph)*.4),tx=v.hover?v.hy*.7:0;pivot.rotation.y+=(ty-pivot.rotation.y)*.08;pivot.rotation.x+=(tx-pivot.rotation.x)*.08;const s=v.hover?1.08:1;pivot.scale.setScalar(pivot.scale.x+(s-pivot.scale.x)*.1);pivot.position.y=RM?0:Math.sin(t*1.3+v.ph)*.07;if(icon.userData.spin&&!RM)icon.userData.spin.rotation.y+=dt*(v.hover?2.2:.6);};
+  views.push(v);
+}
+/* one loop, one canvas, a scissor per view */
+const resize=()=>renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+const frame=()=>{
+  requestAnimationFrame(frame);
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime,W=canvas.clientWidth,H=canvas.clientHeight;
+  renderer.setScissorTest(false);renderer.clear();renderer.setScissorTest(true);
+  for(const v of views){
+    const r=v.el.getBoundingClientRect();
+    if(r.bottom<0||r.top>H||r.right<0||r.left>W||r.width<2||r.height<2)continue;
+    v.update(dt,t,r);
+    v.cam.aspect=r.width/r.height;v.cam.updateProjectionMatrix();
+    const y=H-r.bottom;renderer.setViewport(r.left,y,r.width,r.height);renderer.setScissor(r.left,y,r.width,r.height);
+    renderer.render(v.scene,v.cam);
+  }
+};
+frame();
+}
+}
+</script>
+</body>
+</html>

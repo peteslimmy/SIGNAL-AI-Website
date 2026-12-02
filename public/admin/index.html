@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Signal AI Admin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='16' fill='%238e1022'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="loginCard" novalidate>
+    <div class="brandRow"><span class="mark" aria-hidden="true"></span><b>Signal AI</b><span class="muted">Admin</span></div>
+    <h1>Sign in</h1>
+    <label for="lEmail">Email<input id="lEmail" type="email" autocomplete="username" required></label>
+    <label for="lPass">Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <button class="btn pri" type="submit">Sign in</button>
+    <p class="formMsg" id="loginMsg" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brandRow"><span class="mark" aria-hidden="true"></span><b>Signal AI</b><span class="muted">Admin</span></div>
+    <nav class="tabs" aria-label="Admin sections">
+      <button type="button" data-tab="messages">Messages <span class="badge" id="unread" hidden>0</span></button>
+      <button type="button" data-tab="content">Page content</button>
+      <button type="button" data-tab="branding">Logo and favicon</button>
+      <button type="button" data-tab="contact">Contact details</button>
+      <button type="button" data-tab="seo">Search (SEO)</button>
+      <button type="button" data-tab="email">Email settings</button>
+      <button type="button" data-tab="account">Account</button>
+    </nav>
+    <div class="sideFoot">
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">View website</a>
+      <button type="button" class="btn ghost" id="logout">Sign out</button>
+      <p class="muted small" id="who"></p>
+    </div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>
