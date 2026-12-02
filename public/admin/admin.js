@@ -62,9 +62,14 @@ $('#loginForm').addEventListener('submit', async e => {
   const btn = e.target.querySelector('button');
   btn.disabled = true;
   try {
-    const j = await api('POST', '/api/auth/login', { email: $('#lEmail').value, password: $('#lPass').value });
+    const r = await fetch('/api/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#lEmail').value, password: $('#lPass').value, code: $('#lCode').value || undefined }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (j.need2fa) { $('#codeRow').hidden = false; $('#lCode').value = ''; $('#lCode').focus(); }
+      throw new Error(j.error || 'Sign-in failed.');
+    }
     csrf = j.csrf; me = j.email;
-    $('#lPass').value = '';
+    $('#lPass').value = ''; $('#lCode').value = ''; $('#codeRow').hidden = true;
     start();
   } catch (err) { msg.textContent = err.message; }
   btn.disabled = false;
@@ -342,7 +347,9 @@ const VIEWS = {
       el('div', { class: 'saveBar' }, el('span', { class: 'muted small', text: 'The password is never shown again after saving.' }), clearPw, save));
   },
 
-  account() {
+  async account() {
+    let info = { twoFactor: false };
+    try { info = await api('GET', '/api/admin/account'); } catch (e) { toast(e.message, true); }
     main.append(el('div', { class: 'head' }, el('div', {}, el('h1', { text: 'Account' }), el('p', { class: 'muted', text: 'Change the email and password used to sign in to this admin panel.' }))));
     const cur = el('input', { type: 'password', id: 'aCur', autocomplete: 'current-password' });
     const nw = el('input', { type: 'password', id: 'aNew', autocomplete: 'new-password', minlength: '10' });
@@ -369,6 +376,44 @@ const VIEWS = {
         el('label', { for: 'aNew2' }, 'Repeat new password', nw2), el('div', {}, pbtn))),
       el('section', { class: 'panel' }, el('h3', { text: 'Sign-in email' }), el('div', { class: 'fields', style: 'max-width:480px' },
         el('label', { for: 'aEmail' }, 'Email', em), el('label', { for: 'aEpw' }, 'Confirm with your password', epw), el('div', {}, ebtn))));
+
+    const tf = el('div', { class: 'fields', style: 'max-width:560px' });
+    const drawTf = () => {
+      tf.replaceChildren();
+      if (info.twoFactor) {
+        const pw = el('input', { type: 'password', id: 'tPw', autocomplete: 'current-password' });
+        const cd = el('input', { id: 'tCd', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7' });
+        const off = el('button', { type: 'button', class: 'btn danger' }, 'Turn off two-step verification');
+        off.addEventListener('click', () => busy(off, async () => {
+          await api('POST', '/api/admin/account/2fa/disable', { password: pw.value, code: cd.value });
+          info.twoFactor = false; drawTf(); toast('Two-step verification is off.');
+        }));
+        tf.append(el('p', {}, el('span', { class: 'tag replied', text: 'On' }), 'Signing in needs your password and a code from your authenticator app.'),
+          el('label', { for: 'tPw' }, 'Password', pw), el('label', { for: 'tCd' }, 'Current code', cd), el('div', {}, off));
+      } else {
+        const pw = el('input', { type: 'password', id: 'tPw', autocomplete: 'current-password' });
+        const start = el('button', { type: 'button', class: 'btn pri' }, 'Set up two-step verification');
+        start.addEventListener('click', () => busy(start, async () => {
+          const j = await api('POST', '/api/admin/account/2fa/setup', { password: pw.value });
+          const cd = el('input', { id: 'tCd', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7' });
+          const conf = el('button', { type: 'button', class: 'btn pri' }, 'Confirm and turn on');
+          conf.addEventListener('click', () => busy(conf, async () => {
+            await api('POST', '/api/admin/account/2fa/enable', { code: cd.value });
+            info.twoFactor = true; drawTf(); toast('Two-step verification is on.');
+          }));
+          const copy = el('button', { type: 'button', class: 'btn ghost', onclick: () => navigator.clipboard.writeText(j.secret.replace(/ /g, '')).then(() => toast('Setup key copied.'), () => toast('Copy failed. Select the key and copy it.', true)) }, 'Copy key');
+          tf.replaceChildren(
+            el('p', { text: '1. In Google Authenticator, Microsoft Authenticator or similar, choose "Enter a setup key" and type this key (time based):' }),
+            el('pre', { class: 'body', style: 'font-size:18px;letter-spacing:.08em', text: j.secret }), el('div', { class: 'row' }, copy),
+            el('p', { text: '2. Enter the 6-digit code the app shows to finish.' }),
+            el('label', { for: 'tCd' }, 'Code from the app', cd), el('div', {}, conf));
+        }));
+        tf.append(el('p', { class: 'muted', text: 'Adds a 6-digit code from your phone to every sign-in, so a stolen password alone is not enough. Strongly recommended.' }),
+          el('label', { for: 'tPw' }, 'Confirm with your password', pw), el('div', {}, start));
+      }
+    };
+    drawTf();
+    main.append(el('section', { class: 'panel' }, el('h3', { text: 'Two-step verification' }), tf));
   }
 };
 

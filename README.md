@@ -22,7 +22,7 @@ The live site needs no build step: `server.js` renders `views/site.html` with th
    copy .env.example .env
    node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
    ```
-   Open `.env` in Notepad. Paste the generated value after `APP_SECRET=`, set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` (10+ characters), and set `NODE_ENV=development` while you test on your own PC.
+   Open `.env` in Notepad. Paste the generated value after `APP_SECRET=`, set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` (10+ characters), and while you test on your own PC set `NODE_ENV=development` and `TRUST_PROXY=0`.
 4. Install and start:
    ```powershell
    npm install
@@ -46,7 +46,7 @@ Netlify drag-and-drop only hosts static files, so it cannot run this app (upload
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash - && sudo apt install -y nodejs nginx
 git clone https://github.com/peteslimmy/SIGNAL-AI-Website.git /var/www/signal-ai && cd /var/www/signal-ai
-cp .env.example .env && nano .env          # APP_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, NODE_ENV=production
+cp .env.example .env && nano .env          # APP_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, NODE_ENV=production, TRUST_PROXY=1
 npm ci --omit=dev
 sudo npm i -g pm2 && pm2 start server.js --name signal-ai && pm2 save && pm2 startup
 ```
@@ -90,15 +90,18 @@ If an alert fails, the message is still in the inbox and shows "Email alert fail
 
 To stop your emails landing in spam, make sure the sender domain has **SPF, DKIM and DMARC** records set up with your mail provider.
 
-## Security notes
+## Security
 
-- Passwords are hashed with bcrypt. Changing the password signs out every other session.
-- Sessions are signed, HttpOnly, SameSite=Strict cookies, and every change needs a CSRF token.
-- Sign-in is rate limited (8 failed tries per 15 minutes per IP). The contact form is limited to 8 messages per hour per IP and has a hidden honeypot field against bots.
-- The SMTP password is encrypted at rest (AES-256-GCM, key derived from `APP_SECRET`) and never sent back to the browser.
-- Uploads are checked by their actual file contents, not the file name. SVGs containing scripts, event handlers or external links are refused, and all uploads are served with a sandboxing Content-Security-Policy.
-- All content is HTML-escaped when rendered. The site sends a strict Content-Security-Policy and the usual Helmet security headers.
-- Contact messages are personal data. Set a retention period in Email settings (default 365 days) and delete messages you no longer need.
+See [SECURITY.md](SECURITY.md) for the full audit, the attacks it was tested against and the go-live checklist. In short:
+
+- **Turn on two-step verification** in Admin → Account straight after your first sign-in.
+- Passwords are hashed with bcrypt; sign-in is rate limited per IP and the account locks for 15 minutes after 10 failures from anywhere.
+- Sessions are signed `__Host-` cookies (HttpOnly, Secure, SameSite=Strict) with a CSRF token; signing out or changing the password revokes every session.
+- The SMTP password and the two-step secret are encrypted at rest and never sent back to the browser.
+- Uploads are checked by content; risky SVGs are refused; uploads are served sandboxed.
+- Strict Content-Security-Policy: scripts only from this site (three.js is self-hosted), no inline scripts.
+- Contact form: honeypot, per-IP and site-wide rate limits, header-injection-safe email, links stripped from automatic replies so it can't be used to send spam.
+- Contact messages are personal data: set a retention period in Email settings (default 365 days).
 
 ## Back up
 
@@ -116,6 +119,7 @@ lib/store.js           JSON file storage in data/
 lib/secret.js          APP_SECRET and encryption helpers
 views/site.html        the website template
 public/assets/site.js  website interactions (agent console, revenue chain, 3D icons, contact form)
+public/assets/vendor/  three.js r128 (MIT), self-hosted so no third-party script runs on the site
 public/admin/          admin panel
 static-preview/        a standalone copy of the site with no server, for quick previews only
 ```

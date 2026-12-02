@@ -25,14 +25,16 @@ auth.account();
 
 const app = express();
 app.disable('x-powered-by');
-app.set('trust proxy', Number(process.env.TRUST_PROXY ?? 1));
+/* Only trust X-Forwarded-For when a proxy we control sets it; otherwise visitors could fake their IP to dodge rate limits. */
+app.set('trust proxy', Number(process.env.TRUST_PROXY || 0));
+const safeUrl = (u, base = 'https://www.signalai.com.ng/') => { try { return new URL(u || base, base).href; } catch { return base; } };
 
 app.use(helmet({
   contentSecurityPolicy: {
     useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", 'https://cdnjs.cloudflare.com'],
+      scriptSrc: ["'self'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
       imgSrc: ["'self'", 'data:', 'blob:'],
@@ -40,12 +42,17 @@ app.use(helmet({
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       formAction: ["'self'"],
-      frameAncestors: ["'none'"]
+      frameAncestors: ["'none'"],
+      upgradeInsecureRequests: process.env.NODE_ENV === 'production' ? [] : null
     }
   },
   crossOriginEmbedderPolicy: false,
   referrerPolicy: { policy: 'strict-origin-when-cross-origin' }
 }));
+app.use((req, res, next) => {
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()');
+  next();
+});
 app.use(express.json({ limit: '300kb' }));
 
 /* ---------- public website ---------- */
@@ -61,18 +68,19 @@ app.use('/uploads', express.static(UPLOAD_DIR, {
     res.set('X-Content-Type-Options', 'nosniff');
   }
 }));
-app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${new URL('/sitemap.xml', content().seo.url || 'https://www.signalai.com.ng/').href}\n`));
+app.get('/robots.txt', (req, res) => res.type('text').send(`User-agent: *\nDisallow: /admin\nDisallow: /api\nSitemap: ${safeUrl('/sitemap.xml', safeUrl(content().seo.url))}\n`));
 app.get('/sitemap.xml', (req, res) => {
-  const url = content().seo.url || 'https://www.signalai.com.ng/';
+  const url = safeUrl(content().seo.url);
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${url.replace(/&/g, '&amp;')}</loc><changefreq>monthly</changefreq></url></urlset>`);
 });
 app.get('/healthz', (req, res) => res.json({ ok: true }));
 
 /* ---------- contact form ---------- */
 const NEEDS = ['A gap analysis', 'Fintech or payment application', 'Agentic AI or enterprise system', 'Revenue assurance platform', 'Consulting and advisory', 'Something else'];
+const contactGlobal = rateLimit({ windowMs: 60 * 60 * 1000, limit: 120, keyGenerator: () => 'all', standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'We are receiving a lot of messages right now. Please try again shortly or email us directly.' } });
 const contactLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many messages from your connection. Please try again later or email us directly.' } });
 
-app.post('/api/contact', contactLimiter, (req, res) => {
+app.post('/api/contact', contactGlobal, contactLimiter, (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true, message: content().contact.formSuccess });
   const m = {
@@ -104,13 +112,19 @@ app.post('/api/contact', contactLimiter, (req, res) => {
 /* ---------- admin: auth ---------- */
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, skipSuccessfulRequests: true, message: { error: 'Too many sign-in attempts. Wait 15 minutes and try again.' } });
 
-app.post('/api/auth/login', loginLimiter, async (req, res) => {
-  const { email, password } = req.body || {};
-  if (!(await auth.login(email, password))) return res.status(401).json({ error: 'Email or password is not correct.' });
+const loginGlobal = rateLimit({ windowMs: 60 * 1000, limit: 30, keyGenerator: () => 'all', standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Too many sign-in attempts. Try again in a minute.' } });
+app.post('/api/auth/login', loginGlobal, loginLimiter, async (req, res) => {
+  const { email, password, code } = req.body || {};
+  const r = await auth.login(email, password, code);
+  if (!r.ok) return res.status(r.status).json({ error: r.error, need2fa: r.need2fa || undefined });
   const s = auth.issue(res);
   res.json({ ok: true, email: s.e, csrf: s.c });
 });
-app.post('/api/auth/logout', (req, res) => { auth.clear(res); res.json({ ok: true }); });
+app.post('/api/auth/logout', (req, res) => {
+  if (auth.verify(auth.readCookie(req))) auth.revokeAll();
+  auth.clear(res);
+  res.json({ ok: true });
+});
 app.get('/api/auth/me', (req, res) => {
   const s = auth.verify(auth.readCookie(req));
   if (!s) return res.status(401).json({ error: 'Please sign in.' });
@@ -135,7 +149,7 @@ admin.put('/content', (req, res) => {
 });
 
 /* ---------- admin: logo and favicon ---------- */
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1 } });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1, fields: 2, parts: 3, headerPairs: 50 } });
 function sniff(buf) {
   if (buf.length > 8 && buf.slice(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
   if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
@@ -145,8 +159,10 @@ function sniff(buf) {
   if (/^(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[^>]*>\s*)?<svg[\s>]/i.test(head)) return 'svg';
   return null;
 }
+/* Deny-list for SVG uploads. Uploads are also served with a sandboxing CSP, so this is a second line of defence. */
 function unsafeSvg(text) {
-  return /<script|<foreignObject|<iframe|<embed|<object|<use[^>]+href\s*=\s*["']?(?!#)|\son[a-z]+\s*=|javascript:|data:text\/html|<!ENTITY/i.test(text)
+  return /<\s*(script|foreignObject|iframe|embed|object|animate|animateTransform|animateMotion|set|handler|listener|a\b)/i.test(text)
+    || /\son[a-z]+\s*=|javascript:|vbscript:|data:text\/html|<!ENTITY|<!DOCTYPE[^>]*\[|&#|expression\s*\(|@import|url\s*\(\s*["']?\s*(?!#)/i.test(text)
     || /(?:xlink:)?href\s*=\s*["']\s*(?!#|data:image\/(?:png|jpe?g|gif|webp);)/i.test(text);
 }
 const ALLOWED = { logo: ['png', 'jpg', 'webp', 'svg'], favicon: ['png', 'ico', 'svg'] };
@@ -267,8 +283,23 @@ admin.post('/account/password', async (req, res) => {
   const s = auth.issue(res);
   res.json({ ok: true, csrf: s.c });
 });
+admin.get('/account', (req, res) => res.json({ email: req.admin.e, twoFactor: auth.twoFactorOn() }));
+admin.post('/account/2fa/setup', async (req, res) => {
+  if (!(await auth.checkPassword(req.body && req.body.password))) return res.status(400).json({ error: 'Your password is not correct.' });
+  res.json(auth.startTwoFactor());
+});
+admin.post('/account/2fa/enable', (req, res) => {
+  const err = auth.enableTwoFactor(req.body && req.body.code);
+  if (err) return res.status(400).json({ error: err });
+  res.json({ ok: true });
+});
+admin.post('/account/2fa/disable', async (req, res) => {
+  const err = await auth.disableTwoFactor(req.body && req.body.password, req.body && req.body.code);
+  if (err) return res.status(400).json({ error: err });
+  res.json({ ok: true });
+});
 admin.post('/account/email', async (req, res) => {
-  if (!(await auth.login(req.admin.e, req.body && req.body.password))) return res.status(400).json({ error: 'Your password is not correct.' });
+  if (!(await auth.checkPassword(req.body && req.body.password))) return res.status(400).json({ error: 'Your password is not correct.' });
   const err = auth.changeEmail(req.body && req.body.email);
   if (err) return res.status(400).json({ error: err });
   const s = auth.issue(res);
