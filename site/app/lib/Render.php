@@ -55,7 +55,7 @@ final class Render
         $b['logoCss'] = '<style>:root{--logo-h:' . (in_array($sz, ['36', '48', '60', '76', '96'], true) ? $sz : '36') . 'px}</style>';
         $b['logo'] = $logoImg ?: self::mark('#8e1022', '#fff');
         $b['suffix'] = $c['brand']['suffix'] ? ' <small>' . $e($c['brand']['suffix']) . '</small>' : '';
-        $b['nameText'] = $logoImg ? '<span class="vh">' . $e($c['brand']['name']) . '</span>' : '<span>' . $e($c['brand']['name']) . $b['suffix'] . '</span>';
+        $b['nameText'] = $logoImg ? '<span class="vh">' . $e($c['brand']['name']) . '</span>' . ($c['brand']['suffix'] ? '<small class="sfx">' . $e($c['brand']['suffix']) . '</small>' : '') : '<span>' . $e($c['brand']['name']) . $b['suffix'] . '</span>';
         $b['footerLogo'] = $logoImg ? '<span class="flogoimg">' . $logoImg . '</span>' : self::mark('#fff', '#8e1022') . $e($c['brand']['name']);
         $favSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#8e1022"/><path d="M10 21a9 9 0 0 1 14 0M7 17.5a13 13 0 0 1 20 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="24" r="2.6" fill="#fff"/></svg>';
         $b['favicon'] = $c['brand']['favicon']
