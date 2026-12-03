@@ -120,6 +120,28 @@ if ($method === 'POST' && $path === '/api/auth/login') {
     $s = Auth::issue();
     Http::json(['ok' => true, 'email' => $s['e'], 'csrf' => $s['c']]);
 }
+if ($method === 'POST' && $path === '/api/auth/forgot') {
+    $ipk = Secret::ipKey(Http::ip());
+    if (!RateLimit::hit('forgot-all', 'all', 6, 3600)) Http::error('Too many reset requests. Try again in an hour.', 429);
+    if (!RateLimit::hit('forgot', $ipk, 3, 900)) Http::error('Too many reset requests. Wait 15 minutes and try again.', 429);
+    $b = Http::body();
+    $token = Auth::startReset($b['email'] ?? null);
+    $reply = ['ok' => true, 'message' => 'If that is the admin email, a reset link has been sent. It works once and expires in 30 minutes.'];
+    Http::jsonThen($reply, function () use ($token) {
+        if ($token === null) return;
+        $base = rtrim(Render::safeBase(Schema::content()['seo']['url'] ?? ''), '/');
+        try { Mailer::sendReset(Auth::account()['email'], $base . '/admin/#reset=' . $token); }
+        catch (Throwable $e) { error_log('[signal-ai] password reset email failed: ' . $e->getMessage()); }
+    });
+}
+if ($method === 'POST' && $path === '/api/auth/reset') {
+    $ipk = Secret::ipKey(Http::ip());
+    if (!RateLimit::hit('reset-all', 'all', 30, 3600)) Http::error('Too many attempts. Try again later.', 429);
+    if (!RateLimit::hit('reset', $ipk, 10, 900)) Http::error('Too many attempts. Wait 15 minutes and try again.', 429);
+    $b = Http::body();
+    if ($err = Auth::finishReset($b['token'] ?? null, $b['password'] ?? null, $b['code'] ?? null)) Http::error($err, 400);
+    Http::json(['ok' => true]);
+}
 if ($method === 'POST' && $path === '/api/auth/logout') {
     if (Auth::session()) Auth::revokeAll();
     Auth::clear();
