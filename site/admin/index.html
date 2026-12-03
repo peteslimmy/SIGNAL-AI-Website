@@ -20,7 +20,26 @@
     <label for="lPass">Password<input id="lPass" type="password" autocomplete="current-password" required></label>
     <label for="lCode" id="codeRow" hidden>Authenticator code<input id="lCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*"></label>
     <button class="btn pri" type="submit">Sign in</button>
+    <button class="textBtn" type="button" id="showForgot">Forgot password?</button>
     <p class="formMsg" id="loginMsg" role="alert"></p>
+  </form>
+  <form id="forgotForm" class="loginCard" novalidate hidden>
+    <div class="brandRow"><span class="mark" aria-hidden="true"></span><b>Signal AI</b><span class="muted">Admin</span></div>
+    <h1>Reset your password</h1>
+    <p class="muted small">Enter the admin email. If it matches, we email you a link that works once and expires in 30 minutes.</p>
+    <label for="fEmail">Admin email<input id="fEmail" type="email" autocomplete="username" required></label>
+    <button class="btn pri" type="submit">Email me a reset link</button>
+    <button class="textBtn" type="button" id="backFromForgot">Back to sign in</button>
+    <p class="formMsg" id="forgotMsg" role="alert"></p>
+  </form>
+  <form id="resetForm" class="loginCard" novalidate hidden>
+    <div class="brandRow"><span class="mark" aria-hidden="true"></span><b>Signal AI</b><span class="muted">Admin</span></div>
+    <h1>Choose a new password</h1>
+    <label for="rPass">New password (at least 10 characters)<input id="rPass" type="password" autocomplete="new-password" minlength="10" required></label>
+    <label for="rPass2">Repeat new password<input id="rPass2" type="password" autocomplete="new-password" required></label>
+    <label for="rCode" id="rCodeRow" hidden>Authenticator code<input id="rCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*"></label>
+    <button class="btn pri" type="submit">Save new password</button>
+    <p class="formMsg" id="resetMsg" role="alert"></p>
   </form>
 </div>
 
