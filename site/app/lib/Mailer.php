@@ -129,6 +129,18 @@ final class Mailer
         $m->send();
     }
 
+    public static function sendReset(string $to, string $link): void
+    {
+        $m = self::mailer();
+        $m->addAddress($to);
+        $m->Subject = 'Reset your Signal AI admin password';
+        $h = htmlspecialchars($link, ENT_QUOTES, 'UTF-8');
+        $m->isHTML(true);
+        $m->Body = '<div style="font:15px/1.6 Arial,sans-serif;color:#1d0f12;max-width:640px"><p>Someone asked to reset the password for the Signal AI website admin.</p><p><a href="' . $h . '">Choose a new password</a></p><p>This link works once and expires in 30 minutes. If you did not ask for it, ignore this email: your password has not changed.</p></div>';
+        $m->AltBody = "Someone asked to reset the password for the Signal AI website admin.\n\nChoose a new password: $link\n\nThis link works once and expires in 30 minutes. If you did not ask for it, ignore this email: your password has not changed.";
+        $m->send();
+    }
+
     public static function notifyNewMessage(array $msg): void
     {
         $s = self::settings();
