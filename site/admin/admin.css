@@ -99,3 +99,7 @@ details.group>.fields{padding:0 22px 22px}
 .toast.show{opacity:1;transform:none}
 .toast.bad{background:var(--bad)}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.saveBar{left:0}.inbox,.uploads,.grid2{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
+
+.textBtn{background:none;border:0;padding:6px;color:var(--brand,#8e1022);font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:center;min-height:44px}
+.textBtn:hover{color:#5c0a14}
+.loginCard[hidden]{display:none}
