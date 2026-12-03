@@ -97,3 +97,5 @@ Set SPF, DKIM and DMARC on the domain so the emails don't land in spam.
 See [SECURITY.md](SECURITY.md) for the audit, the attacks the site is tested against on every deploy, and the go-live checklist.
 
 The first version of this site was a Node.js app; it is in the git history (commits `11c991d` and `36d3d70`) but is no longer used.
+
+Deployment: the server pulls `main` every 5 minutes; a new commit re-publishes the whole `site/` folder.
