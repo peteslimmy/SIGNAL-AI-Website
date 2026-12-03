@@ -188,6 +188,43 @@ final class Auth
         return null;
     }
 
+    /* ---------- forgotten password: emailed single-use link, valid 30 minutes ---------- */
+    public const RESET_TTL = 1800;
+
+    /* Returns the secret token to put in the link, or null when the address is not the admin's. Only a hash is stored. */
+    public static function startReset($email): ?string
+    {
+        $acc = self::account();
+        if (!hash_equals($acc['email'], strtolower(trim(is_string($email) ? $email : '')))) return null;
+        $token = b64u_enc(random_bytes(32));
+        self::update(['resetHash' => hash('sha256', $token), 'resetExp' => time() + self::RESET_TTL, 'resetFails' => 0]);
+        return $token;
+    }
+
+    public static function finishReset($token, $next, $code): ?string
+    {
+        $bad = 'This reset link is not valid or has expired. Request a new one.';
+        $acc = self::account();
+        $t = is_string($token) ? $token : '';
+        if (($acc['resetHash'] ?? '') === '' || ($acc['resetExp'] ?? 0) < time() || strlen($t) < 20 || strlen($t) > 100) return $bad;
+        if (!hash_equals($acc['resetHash'], hash('sha256', $t))) {
+            $fails = (int)($acc['resetFails'] ?? 0) + 1;
+            self::update($fails >= 5 ? ['resetHash' => '', 'resetExp' => 0, 'resetFails' => 0] : ['resetFails' => $fails]);
+            return $bad;
+        }
+        if (!is_string($next) || mb_strlen($next) < self::MIN_PASSWORD) return 'Use at least ' . self::MIN_PASSWORD . ' characters for the new password.';
+        if (strlen($next) > self::MAX_PASSWORD_BYTES) return 'Use at most 72 characters (fewer if you use emoji or accented letters).';
+        $patch = ['hash' => password_hash($next, PASSWORD_BCRYPT, ['cost' => 12]), 'v' => $acc['v'] + 1, 'resetHash' => '', 'resetExp' => 0, 'resetFails' => 0];
+        if (($acc['totpEnc'] ?? '') !== '') {
+            $step = self::totpStep(Secret::decrypt($acc['totpEnc']), $code, (int)($acc['totpLast'] ?? 0));
+            if (!$step) return 'Enter the current 6-digit code from your authenticator app.';
+            $patch['totpLast'] = $step;
+        }
+        self::update($patch);
+        Store::save('lock', ['fails' => 0, 'until' => 0]);
+        return null;
+    }
+
     public static function changeEmail($email): ?string
     {
         $e = strtolower(trim(is_string($email) ? $email : ''));
