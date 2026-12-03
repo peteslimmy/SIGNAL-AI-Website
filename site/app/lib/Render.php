@@ -27,7 +27,9 @@ final class Render
 
     private static function digits(string $s): string
     {
-        return preg_replace('/[^\d+]/', '', $s) ?? '';
+        // Dial only the first number when several are listed (comma, semicolon, slash, or/and).
+        $first = preg_split('/\s*(?:[,;\/]|\bor\b|\band\b)\s*/i', trim($s))[0] ?? $s;
+        return preg_replace('/[^\d+]/', '', $first) ?? '';
     }
 
     private static function short(string $s): string
