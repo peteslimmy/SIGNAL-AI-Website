@@ -53,11 +53,13 @@ async function busy(btn, fn) {
 function showLogin() {
   $('#app').hidden = true;
   $('#login').hidden = false;
-  $('#lEmail').focus();
+  if (resetToken()) { showForm('#resetForm'); return; }
+  showForm('#loginForm');
 }
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#loginMsg');
+  msg.className = 'formMsg';
   msg.textContent = '';
   const btn = e.target.querySelector('button');
   btn.disabled = true;
@@ -71,6 +73,44 @@ $('#loginForm').addEventListener('submit', async e => {
     csrf = j.csrf; me = j.email;
     $('#lPass').value = ''; $('#lCode').value = ''; $('#codeRow').hidden = true;
     start();
+  } catch (err) { msg.textContent = err.message; }
+  btn.disabled = false;
+});
+/* ---------- forgotten password ---------- */
+const loginForms = () => ['#loginForm', '#forgotForm', '#resetForm'].forEach(id => { $(id).hidden = true; });
+const showForm = id => { loginForms(); $(id).hidden = false; const f = $(id).querySelector('input'); if (f) f.focus(); };
+$('#showForgot').addEventListener('click', () => { $('#fEmail').value = $('#lEmail').value; $('#forgotMsg').textContent = ''; showForm('#forgotForm'); });
+$('#backFromForgot').addEventListener('click', () => showForm('#loginForm'));
+$('#forgotForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#forgotMsg'), btn = e.target.querySelector('button[type=submit]');
+  msg.className = 'formMsg'; msg.textContent = ''; btn.disabled = true;
+  try {
+    const r = await fetch('/api/auth/forgot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('#fEmail').value }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Could not send the reset link.');
+    msg.className = 'formMsg good'; msg.textContent = j.message;
+  } catch (err) { msg.textContent = err.message; }
+  btn.disabled = false;
+});
+function resetToken() { const m = /^#reset=([A-Za-z0-9_-]{20,100})$/.exec(location.hash); return m ? m[1] : null; }
+$('#resetForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#resetMsg'), btn = e.target.querySelector('button[type=submit]');
+  msg.className = 'formMsg'; msg.textContent = '';
+  if ($('#rPass').value !== $('#rPass2').value) { msg.textContent = 'The two passwords do not match.'; return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/auth/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: resetToken(), password: $('#rPass').value, code: $('#rCode').value || undefined }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      if (/authenticator/i.test(j.error || '')) { $('#rCodeRow').hidden = false; $('#rCode').focus(); }
+      throw new Error(j.error || 'Could not reset the password.');
+    }
+    history.replaceState(null, '', location.pathname);
+    $('#rPass').value = ''; $('#rPass2').value = ''; $('#rCode').value = '';
+    showForm('#loginForm');
+    const lm = $('#loginMsg'); lm.className = 'formMsg good'; lm.textContent = 'Password changed. Sign in with the new password.';
   } catch (err) { msg.textContent = err.message; }
   btn.disabled = false;
 });
